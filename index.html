@@ -1,136 +1,517 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Padhvanta | Haryana Exam Preparation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #222;
-        }
+<title>Padhvanta | Haryana Exam Preparation</title>
 
-        header {
-            background: #123b56;
-            color: white;
-            padding: 25px;
-            text-align: center;
-        }
+<style>
+:root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #172b40;
+    --muted: #64748b;
+    --primary: #123b56;
+    --accent: #ed8b25;
+    --border: #e2e8f0;
+}
 
-        nav {
-            background: #09283c;
-            padding: 15px;
-            text-align: center;
-        }
+body.dark {
+    --bg: #101923;
+    --card: #1c2937;
+    --text: #edf2f7;
+    --muted: #a9b7c7;
+    --primary: #233d55;
+    --border: #354456;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .hero {
-            text-align: center;
-            padding: 65px 20px;
-            background: white;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.25s;
+}
 
-        .hero h2 {
-            font-size: 32px;
-            color: #123b56;
-        }
+header {
+    background: var(--primary);
+    color: white;
+    padding: 15px 5%;
+}
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 25px;
-        }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            text-align: center;
-            box-shadow: 0 2px 8px #ddd;
-        }
+.brand h1 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: 1px;
+}
 
-        footer {
-            background: #123b56;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-    </style>
+.flag {
+    font-size: 23px;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-size: 14px;
+}
+
+.controls button {
+    background: white;
+    color: #123b56;
+}
+
+nav {
+    background: #0a293e;
+    padding: 13px 5%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffbd70;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+    background: var(--card);
+}
+
+.hero h2 {
+    font-size: clamp(27px, 5vw, 40px);
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.search-box {
+    margin: 25px auto 0;
+    max-width: 550px;
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.card .icon {
+    font-size: 32px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.card button {
+    background: var(--primary);
+    color: white;
+    margin-top: 10px;
+}
+
+.card button:hover {
+    background: var(--accent);
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+.about {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+footer {
+    background: #0a293e;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 7px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+    }
+
+    .controls button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    nav {
+        gap: 16px;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>PADHVANTA</h1>
-    <p>Your Path to Knowledge and Success</p>
-</header>
+    <div class="topbar">
 
-<nav>
-    <a href="#">Home</a>
-    <a href="#subjects">Subjects</a>
-    <a href="#about">About</a>
-</nav>
-
-<section class="hero">
-    <h2>Welcome to Padhvanta</h2>
-    <p>Your preparation partner for Haryana Government Exams.</p>
-    <p>Learn. Practice. Succeed.</p>
-</section>
-
-<div class="container" id="subjects">
-    <h2>Explore Our Subjects</h2>
-
-    <div class="cards">
-
-        <div class="card">
-            <h3>Haryana GK</h3>
-            <p>History, Geography, Culture and more.</p>
+        <div class="brand">
+            <span class="flag">🇮🇳</span>
+            <div>
+                <h1>PADHVANTA</h1>
+                <small>Learn • Practice • Succeed</small>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>HSSC Preparation</h3>
-            <p>Prepare for Haryana government examinations.</p>
-        </div>
+        <div class="controls">
+            <button onclick="changeLanguage()" id="langBtn">
+                हिन्दी
+            </button>
 
-        <div class="card">
-            <h3>Online Mock Tests</h3>
-            <p>Practice MCQs and test your knowledge.</p>
-        </div>
-
-        <div class="card">
-            <h3>Current Affairs</h3>
-            <p>Stay updated with important events.</p>
+            <button onclick="toggleDark()" id="darkBtn">
+                🌙 Dark
+            </button>
         </div>
 
     </div>
-</div>
+</header>
 
-<div class="container" id="about">
-    <h2>About Padhvanta</h2>
-    <p>
-        Padhvanta is an educational platform designed
-        to help students prepare for Haryana government
-        examinations through study materials and practice tests.
+<nav>
+    <a href="#" data-en="Home" data-hi="होम">Home</a>
+    <a href="#subjects" data-en="Subjects" data-hi="विषय">Subjects</a>
+    <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+</nav>
+
+<section class="hero">
+
+    <h2 data-en="Welcome to Padhvanta"
+        data-hi="पढ़वंता में आपका स्वागत है">
+        Welcome to Padhvanta
+    </h2>
+
+    <p data-en="Your preparation partner for Haryana Government Exams."
+       data-hi="हरियाणा सरकारी परीक्षाओं की तैयारी का आपका साथी।">
+       Your preparation partner for Haryana Government Exams.
     </p>
-</div>
+
+    <p data-en="Learn. Practice. Achieve your goals."
+       data-hi="सीखें। अभ्यास करें। अपने लक्ष्य प्राप्त करें।">
+       Learn. Practice. Achieve your goals.
+    </p>
+
+    <div class="search-box">
+        <input type="search"
+               id="searchInput"
+               placeholder="Search subjects..."
+               oninput="searchSubjects()">
+    </div>
+
+</section>
+
+<main class="container" id="subjects">
+
+    <div class="section-title">
+        <h2 data-en="Explore Subjects"
+            data-hi="विषय चुनें">
+            Explore Subjects
+        </h2>
+
+        <p data-en="Choose a subject and start learning."
+           data-hi="एक विषय चुनें और पढ़ना शुरू करें।">
+           Choose a subject and start learning.
+        </p>
+    </div>
+
+    <div class="cards" id="subjectCards">
+
+        <div class="card" data-search="haryana gk हरियाणा सामान्य ज्ञान">
+            <div class="icon">🏛️</div>
+            <h3 data-en="Haryana GK" data-hi="हरियाणा सामान्य ज्ञान">Haryana GK</h3>
+            <p data-en="History, culture, geography and important facts of Haryana."
+               data-hi="हरियाणा का इतिहास, संस्कृति, भूगोल और महत्वपूर्ण तथ्य।">
+               History, culture, geography and important facts of Haryana.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="history इतिहास">
+            <div class="icon">📜</div>
+            <h3 data-en="History" data-hi="इतिहास">History</h3>
+            <p data-en="Ancient, medieval and modern Indian history."
+               data-hi="प्राचीन, मध्यकालीन और आधुनिक भारतीय इतिहास।">
+               Ancient, medieval and modern Indian history.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="geography भूगोल">
+            <div class="icon">🌍</div>
+            <h3 data-en="Geography" data-hi="भूगोल">Geography</h3>
+            <p data-en="Indian geography, rivers, climate and environment."
+               data-hi="भारतीय भूगोल, नदियाँ, जलवायु और पर्यावरण।">
+               Indian geography, rivers, climate and environment.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="polity constitution राजनीति संविधान">
+            <div class="icon">⚖️</div>
+            <h3 data-en="Indian Polity" data-hi="भारतीय राजव्यवस्था">Indian Polity</h3>
+            <p data-en="Constitution, Parliament and Indian governance."
+               data-hi="संविधान, संसद और भारतीय शासन व्यवस्था।">
+               Constitution, Parliament and Indian governance.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="reasoning तर्कशक्ति">
+            <div class="icon">🧠</div>
+            <h3 data-en="Reasoning" data-hi="तर्कशक्ति">Reasoning</h3>
+            <p data-en="Logical reasoning and mental ability practice."
+               data-hi="तार्किक क्षमता और मानसिक योग्यता का अभ्यास।">
+               Logical reasoning and mental ability practice.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="current affairs समसामयिकी">
+            <div class="icon">📰</div>
+            <h3 data-en="Current Affairs" data-hi="समसामयिकी">Current Affairs</h3>
+            <p data-en="Important national and Haryana current affairs."
+               data-hi="राष्ट्रीय और हरियाणा की महत्वपूर्ण समसामयिकी।">
+               Important national and Haryana current affairs.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="mock test quiz practice मॉक टेस्ट">
+            <div class="icon">📝</div>
+            <h3 data-en="Mock Tests" data-hi="मॉक टेस्ट">Mock Tests</h3>
+            <p data-en="Test your knowledge with practice questions."
+               data-hi="अभ्यास प्रश्नों से अपने ज्ञान की जाँच करें।">
+               Test your knowledge with practice questions.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+        <div class="card" data-search="hssc preparation हरियाणा कर्मचारी चयन आयोग">
+            <div class="icon">🎯</div>
+            <h3 data-en="HSSC Preparation" data-hi="HSSC परीक्षा तैयारी">HSSC Preparation</h3>
+            <p data-en="Study resources for Haryana government examinations."
+               data-hi="हरियाणा सरकारी परीक्षाओं के लिए अध्ययन सामग्री।">
+               Study resources for Haryana government examinations.
+            </p>
+            <button data-en="Explore" data-hi="देखें">Explore</button>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No subjects found.
+    </div>
+
+</main>
+
+<section class="container" id="about">
+
+    <div class="about">
+        <h2 data-en="About Padhvanta"
+            data-hi="पढ़वंता के बारे में">
+            About Padhvanta
+        </h2>
+
+        <p data-en="Padhvanta is an educational platform designed to help students prepare for Haryana government examinations through study materials, subject-wise learning and practice tests."
+           data-hi="पढ़वंता एक शैक्षिक मंच है, जिसका उद्देश्य अध्ययन सामग्री, विषयवार शिक्षा और अभ्यास परीक्षाओं के माध्यम से विद्यार्थियों को हरियाणा सरकारी परीक्षाओं की तैयारी में सहायता करना है।">
+           Padhvanta is an educational platform designed to help students prepare for Haryana government examinations through study materials, subject-wise learning and practice tests.
+        </p>
+    </div>
+
+</section>
 
 <footer>
-    <p>© 2026 Padhvanta | Learn. Practice. Succeed.</p>
+    <p><strong>PADHVANTA 🇮🇳</strong></p>
+    <p data-en="Learn • Practice • Succeed"
+       data-hi="सीखें • अभ्यास करें • सफल बनें">
+       Learn • Practice • Succeed
+    </p>
+    <p>© 2026 Padhvanta</p>
 </footer>
+
+<script>
+
+let hindi = false;
+
+function changeLanguage() {
+
+    hindi = !hindi;
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent = hindi
+            ? element.dataset.hi
+            : element.dataset.en;
+    });
+
+    document.getElementById("langBtn").textContent =
+        hindi ? "English" : "हिन्दी";
+
+    document.getElementById("searchInput").placeholder =
+        hindi ? "विषय खोजें..." : "Search subjects...";
+
+    searchSubjects();
+}
+
+function toggleDark() {
+
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.getElementById("darkBtn").textContent =
+        dark ? "☀️ Light" : "🌙 Dark";
+
+    localStorage.setItem("padhvantaDark", dark);
+}
+
+if (localStorage.getItem("padhvantaDark") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("darkBtn").textContent = "☀️ Light";
+}
+
+function searchSubjects() {
+
+    const query = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const cards = document.querySelectorAll(".card");
+
+    let visible = 0;
+
+    cards.forEach(card => {
+
+        const text = (
+            card.innerText + " " + card.dataset.search
+        ).toLowerCase();
+
+        const match = text.includes(query);
+
+        card.style.display = match ? "block" : "none";
+
+        if (match) visible++;
+    });
+
+    document.getElementById("noResults").style.display =
+        visible === 0 ? "block" : "none";
+}
+
+</script>
 
 </body>
 </html>
