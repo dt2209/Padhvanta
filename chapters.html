@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padhvanta | Haryana GK Chapters</title>
+
+<style>
+:root {
+    --bg:#f4f6fa;
+    --card:#fff;
+    --text:#172b40;
+    --muted:#64748b;
+    --primary:#123b56;
+    --accent:#ed8b25;
+    --border:#e2e8f0;
+}
+body.dark {
+    --bg:#101923;
+    --card:#1c2937;
+    --text:#edf2f7;
+    --muted:#a9b7c7;
+    --border:#354456;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+header {
+    background:var(--primary);
+    color:white;
+    padding:20px 5%;
+}
+.container {
+    max-width:900px;
+    margin:auto;
+    padding:25px 16px;
+}
+.back {
+    display:inline-block;
+    margin-bottom:20px;
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:bold;
+}
+body.dark .back { color:#9ccaff; }
+.summary {
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:22px;
+}
+.count {
+    font-size:27px;
+    font-weight:bold;
+    color:var(--accent);
+}
+.progress {
+    background:var(--border);
+    height:9px;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:12px;
+}
+.progress div {
+    width:8.33%;
+    height:100%;
+    background:#159b83;
+}
+.chapter {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:17px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+}
+.chapter p {
+    color:var(--muted);
+    margin:7px 0 0;
+    font-size:13px;
+}
+button {
+    background:var(--primary);
+    color:white;
+    border:0;
+    border-radius:7px;
+    padding:10px 13px;
+    cursor:pointer;
+}
+button:disabled {
+    background:#8a96a3;
+    cursor:not-allowed;
+}
+.controls { float:right; }
+.controls button {
+    background:white;
+    color:var(--primary);
+    margin-left:5px;
+}
+footer {
+    background:#0a293e;
+    color:white;
+    text-align:center;
+    padding:22px;
+    margin-top:30px;
+}
+@media(max-width:500px) {
+    .chapter { align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="controls">
+        <button onclick="changeLanguage()" id="langBtn">हिन्दी</button>
+        <button onclick="toggleDark()" id="darkBtn">🌙</button>
+    </div>
+    <h1>PADHVANTA 🇮🇳</h1>
+    <small>Learn • Practice • Succeed</small>
+</header>
+
+<main class="container">
+
+    <a class="back" href="subject.html?subject=Haryana%20GK"
+       data-en="← Back to Haryana GK"
+       data-hi="← हरियाणा सामान्य ज्ञान पर वापस जाएँ">
+       ← Back to Haryana GK
+    </a>
+
+    <h2 id="pageTitle">Haryana GK Chapters</h2>
+
+    <div class="summary">
+        <div class="count" id="chapterCount">1 / 12</div>
+        <p id="countText">1 chapter available out of 12 planned chapters.</p>
+        <div class="progress"><div></div></div>
+    </div>
+
+    <div id="chapterList"></div>
+
+</main>
+
+<footer>
+    <strong>PADHVANTA 🇮🇳</strong>
+    <p>Learn • Practice • Succeed</p>
+    <p>© 2026 Padhvanta</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const type = params.get("type") === "practice" ? "practice" : "notes";
+
+let hindi = false;
+
+const chapters = [
+    ["Introduction and Formation of Haryana","हरियाणा का परिचय एवं गठन"],
+    ["Geography of Haryana","हरियाणा का भूगोल"],
+    ["History of Haryana","हरियाणा का इतिहास"],
+    ["Ancient Sites and Archaeology","प्राचीन स्थल एवं पुरातत्व"],
+    ["Art, Culture and Traditions","कला, संस्कृति एवं परंपराएँ"],
+    ["Fairs, Festivals and Folk Dances","मेले, त्योहार एवं लोकनृत्य"],
+    ["Language and Literature","भाषा एवं साहित्य"],
+    ["Agriculture, Economy and Industries","कृषि, अर्थव्यवस्था एवं उद्योग"],
+    ["Haryana Polity and Administration","हरियाणा की राजनीति एवं प्रशासन"],
+    ["Sports, Awards and Achievements","खेल, पुरस्कार एवं उपलब्धियाँ"],
+    ["Important Personalities of Haryana","हरियाणा की प्रमुख विभूतियाँ"],
+    ["Haryana Current Affairs","हरियाणा समसामयिकी"]
+];
+
+function renderChapters() {
+    const list = document.getElementById("chapterList");
+    list.innerHTML = "";
+
+    document.getElementById("pageTitle").textContent =
+        hindi
+        ? (type === "notes" ? "अध्ययन नोट्स के अध्याय" : "अभ्यास प्रश्नों के अध्याय")
+        : (type === "notes" ? "Study Notes Chapters" : "Practice Questions Chapters");
+
+    document.getElementById("chapterCount").textContent =
+        hindi ? "12 में से 1 उपलब्ध" : "1 / 12";
+
+    document.getElementById("countText").textContent =
+        hindi
+        ? "12 नियोजित अध्यायों में से 1 अध्याय उपलब्ध है।"
+        : "1 chapter available out of 12 planned chapters.";
+
+    chapters.forEach((chapter, index) => {
+        const available = index === 0;
+        const item = document.createElement("div");
+        item.className = "chapter";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        const description = document.createElement("p");
+
+        title.textContent = (index + 1) + ". " + chapter[hindi ? 1 : 0];
+
+        description.textContent = available
+            ? (hindi ? "उपलब्ध" : "Available")
+            : (hindi ? "जल्द उपलब्ध होगा" : "Coming soon");
+
+        info.append(title, description);
+
+        const button = document.createElement("button");
+        button.textContent = available
+            ? (hindi ? "खोलें" : "Open")
+            : (hindi ? "जल्द" : "Coming soon");
+
+        button.disabled = !available;
+
+        if (available) {
+            button.onclick = () => {
+                if (type === "notes") {
+                    window.location.href = "chapter.html?chapter=1";
+                } else {
+                    alert(hindi
+                        ? "अध्याय 1 का अभ्यास टेस्ट जल्द उपलब्ध होगा।"
+                        : "Chapter 1 practice test will be available soon.");
+                }
+            };
+        }
+
+        item.append(info, button);
+        list.appendChild(item);
+    });
+}
+
+function changeLanguage() {
+    hindi = !hindi;
+    document.getElementById("langBtn").textContent =
+        hindi ? "English" : "हिन्दी";
+
+    document.documentElement.lang = hindi ? "hi" : "en";
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = hindi ? el.dataset.hi : el.dataset.en;
+    });
+
+    renderChapters();
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    document.getElementById("darkBtn").textContent = dark ? "☀️" : "🌙";
+    localStorage.setItem("padhvantaDark", dark);
+}
+
+if (localStorage.getItem("padhvantaDark") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("darkBtn").textContent = "☀️";
+}
+
+renderChapters();
+</script>
+
+</body>
+</html>
