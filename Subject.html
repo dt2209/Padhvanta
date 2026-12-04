@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padhvanta | Study Resources</title>
+
+<style>
+:root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #172b40;
+    --muted: #64748b;
+    --primary: #123b56;
+    --accent: #ed8b25;
+    --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 5%;
+}
+
+header h1 { margin: 0; }
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.back {
+    display: inline-block;
+    color: var(--primary);
+    margin-bottom: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.section {
+    background: var(--card);
+    padding: 22px;
+    margin: 18px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.section h3 { margin-top: 0; }
+
+.section p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+footer {
+    background: #0a293e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>PADHVANTA 🇮🇳</h1>
+    <small>Learn • Practice • Succeed</small>
+</header>
+
+<main class="container">
+
+    <a class="back" href="index.html">← Back to Home</a>
+
+    <h2 id="subjectTitle">Study Resources</h2>
+    <p>Choose your learning material below.</p>
+
+    <div class="section">
+        <h3>📚 Study Notes</h3>
+        <p>Subject-wise notes and important topics.</p>
+        <p>Study notes will be added soon.</p>
+    </div>
+
+    <div class="section">
+        <h3>📄 PDF Books & Resources</h3>
+        <p>Download useful study materials and books.</p>
+        <p>PDF resources will be added soon.</p>
+    </div>
+
+    <div class="section">
+        <h3>📝 Practice Questions</h3>
+        <p>Test your knowledge with practice questions.</p>
+        <p>Practice tests will be added soon.</p>
+    </div>
+
+</main>
+
+<footer>
+    <strong>PADHVANTA 🇮🇳</strong>
+    <p>Learn • Practice • Succeed</p>
+    <p>© 2026 Padhvanta</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const subject = params.get("subject");
+
+document.getElementById("subjectTitle").textContent =
+    subject || "Study Resources";
+
+document.title = "Padhvanta | " + (subject || "Study Resources");
+</script>
+
+</body>
+</html>
