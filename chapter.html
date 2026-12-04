@@ -201,16 +201,19 @@ async function loadChapter() {
         .eq("chapter_number", chapterNumber)
         .eq("is_published", true)
         .maybeSingle();
+   if (chapterError) {
+    console.error("Chapter loading error:", chapterError);
 
-    if (chapterError) {
-        console.error(chapterError);
-        setMessage(hindi
-            ? "अध्याय लोड नहीं हो सका। कृपया बाद में प्रयास करें।"
-            : "Unable to load this chapter. Please try again later."
-        );
-        return;
-    }
+    const details = [
+        chapterError.code,
+        chapterError.message,
+        chapterError.details,
+        chapterError.hint
+    ].filter(Boolean).join(" | ");
 
+    setMessage("Database error: " + details);
+    return;
+}
     if (!chapter) {
         document.getElementById("chapterTitle").textContent =
             hindi ? "अध्याय उपलब्ध नहीं है" : "Chapter not available";
