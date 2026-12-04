@@ -1,1 +1,290 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padhvanta | Haryana GK Chapter 1</title>
+
+<style>
+:root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #172b40;
+    --muted: #64748b;
+    --primary: #123b56;
+    --accent: #ed8b25;
+    --border: #e2e8f0;
+}
+
+body.dark {
+    --bg: #101923;
+    --card: #1c2937;
+    --text: #edf2f7;
+    --muted: #a9b7c7;
+    --primary: #233d55;
+    --border: #354456;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 5%;
+}
+
+header h1 { margin: 0 0 5px; }
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.controls button {
+    background: white;
+    color: #123b56;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 16px;
+}
+
+.back {
+    display: inline-block;
+    color: var(--primary);
+    margin-bottom: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+body.dark .back { color: #9ccaff; }
+
+.chapter-heading {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.chapter-heading h2 { color: var(--accent); }
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.section h3 { margin-top: 0; }
+
+.section p, .section li {
+    line-height: 1.8;
+}
+
+.muted { color: var(--muted); }
+
+footer {
+    background: #0a293e;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    .container { padding: 20px 13px; }
+    .section, .chapter-heading { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <div>
+            <h1>PADHVANTA 🇮🇳</h1>
+            <small>Learn • Practice • Succeed</small>
+        </div>
+
+        <div class="controls">
+            <button onclick="changeLanguage()" id="langBtn">हिन्दी</button>
+            <button onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <a class="back" href="subject.html?subject=Haryana%20GK"
+       data-en="← Back to Haryana GK"
+       data-hi="← हरियाणा सामान्य ज्ञान पर वापस जाएँ">
+       ← Back to Haryana GK
+    </a>
+
+    <div class="chapter-heading">
+        <p class="muted"
+           data-en="HARYANA GENERAL KNOWLEDGE • CHAPTER 1"
+           data-hi="हरियाणा सामान्य ज्ञान • अध्याय 1">
+           HARYANA GENERAL KNOWLEDGE • CHAPTER 1
+        </p>
+
+        <h2 data-en="Introduction and Formation of Haryana"
+            data-hi="हरियाणा का परिचय एवं गठन">
+            Introduction and Formation of Haryana
+        </h2>
+
+        <p data-en="Learn about the formation and basic identity of Haryana."
+           data-hi="हरियाणा के गठन और उसकी मूल पहचान के बारे में जानें।">
+           Learn about the formation and basic identity of Haryana.
+        </p>
+    </div>
+
+    <div class="section">
+        <h3 data-en="1. Introduction to Haryana"
+            data-hi="1. हरियाणा का परिचय">
+            1. Introduction to Haryana
+        </h3>
+
+        <p data-en="Haryana is a state in northern India. It was formed on 1 November 1966 after the reorganisation of the former state of Punjab."
+           data-hi="हरियाणा उत्तर भारत का एक राज्य है। इसका गठन 1 नवंबर 1966 को तत्कालीन पंजाब राज्य के पुनर्गठन के बाद हुआ था।">
+           Haryana is a state in northern India. It was formed on 1 November 1966 after the reorganisation of the former state of Punjab.
+        </p>
+    </div>
+
+    <div class="section">
+        <h3 data-en="2. Formation of Haryana"
+            data-hi="2. हरियाणा का गठन">
+            2. Formation of Haryana
+        </h3>
+
+        <ul>
+            <li data-en="Formation date: 1 November 1966"
+                data-hi="गठन की तिथि: 1 नवंबर 1966">
+                Formation date: 1 November 1966
+            </li>
+
+            <li data-en="Haryana was separated from the former Punjab state."
+                data-hi="हरियाणा को तत्कालीन पंजाब राज्य से अलग किया गया था।">
+                Haryana was separated from the former Punjab state.
+            </li>
+
+            <li data-en="The reorganisation took place under the Punjab Reorganisation Act, 1966."
+                data-hi="यह पुनर्गठन पंजाब पुनर्गठन अधिनियम, 1966 के अंतर्गत हुआ।">
+                The reorganisation took place under the Punjab Reorganisation Act, 1966.
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3 data-en="3. Important Facts"
+            data-hi="3. महत्वपूर्ण तथ्य">
+            3. Important Facts
+        </h3>
+
+        <ul>
+            <li data-en="Haryana is located in northern India."
+                data-hi="हरियाणा भारत के उत्तरी भाग में स्थित है।">
+                Haryana is located in northern India.
+            </li>
+
+            <li data-en="Chandigarh serves as the capital of both Haryana and Punjab."
+                data-hi="चंडीगढ़ हरियाणा और पंजाब दोनों की राजधानी है।">
+                Chandigarh serves as the capital of both Haryana and Punjab.
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3 data-en="4. Quick Revision"
+            data-hi="4. त्वरित पुनरावृत्ति">
+            4. Quick Revision
+        </h3>
+
+        <p data-en="Haryana was formed on 1 November 1966 under the Punjab Reorganisation Act, 1966."
+           data-hi="हरियाणा का गठन 1 नवंबर 1966 को पंजाब पुनर्गठन अधिनियम, 1966 के अंतर्गत हुआ था।">
+           Haryana was formed on 1 November 1966 under the Punjab Reorganisation Act, 1966.
+        </p>
+    </div>
+
+    <div class="section">
+        <h3 data-en="Study Resources"
+            data-hi="अध्ययन सामग्री">
+            Study Resources
+        </h3>
+
+        <p class="muted"
+           data-en="Chapter PDF and practice MCQs will be added here."
+           data-hi="इस अध्याय की PDF और अभ्यास प्रश्न यहाँ जोड़े जाएँगे।">
+           Chapter PDF and practice MCQs will be added here.
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <strong>PADHVANTA 🇮🇳</strong>
+    <p>Learn • Practice • Succeed</p>
+    <p>© 2026 Padhvanta</p>
+</footer>
+
+<script>
+let hindi = false;
+
+function changeLanguage() {
+    hindi = !hindi;
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent = hindi
+            ? element.dataset.hi
+            : element.dataset.en;
+    });
+
+    document.getElementById("langBtn").textContent =
+        hindi ? "English" : "हिन्दी";
+
+    document.documentElement.lang = hindi ? "hi" : "en";
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    document.getElementById("darkBtn").textContent =
+        dark ? "☀️ Light" : "🌙 Dark";
+
+    localStorage.setItem("padhvantaDark", dark);
+}
+
+if (localStorage.getItem("padhvantaDark") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("darkBtn").textContent = "☀️ Light";
+}
+</script>
+
+</body>
+</html>
