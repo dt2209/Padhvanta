@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -68,9 +68,10 @@ body.dark .back { color:#9ccaff; }
     margin-top:12px;
 }
 .progress div {
-    width:8.33%;
+    width:0%;
     height:100%;
     background:#159b83;
+    transition:width .3s;
 }
 .chapter {
     background:var(--card);
@@ -105,6 +106,13 @@ button:disabled {
     background:white;
     color:var(--primary);
     margin-left:5px;
+}
+.message {
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:18px;
+    border-radius:10px;
+    color:var(--muted);
 }
 footer {
     background:#0a293e;
@@ -141,12 +149,16 @@ footer {
     <h2 id="pageTitle">Haryana GK Chapters</h2>
 
     <div class="summary">
-        <div class="count" id="chapterCount">1 / 12</div>
-        <p id="countText">1 chapter available out of 12 planned chapters.</p>
-        <div class="progress"><div></div></div>
+        <div class="count" id="chapterCount">Loading...</div>
+        <p id="countText">Loading chapters from Padhvanta...</p>
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
     </div>
 
-    <div id="chapterList"></div>
+    <div id="chapterList">
+        <div class="message">Loading chapters...</div>
+    </div>
 
 </main>
 
@@ -156,26 +168,56 @@ footer {
     <p>© 2026 Padhvanta</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+// YOUR SUPABASE PROJECT DETAILS
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const params = new URLSearchParams(window.location.search);
 const type = params.get("type") === "practice" ? "practice" : "notes";
+const subject = params.get("subject") || "Haryana GK";
 
 let hindi = false;
+let chapters = [];
 
-const chapters = [
-    ["Introduction and Formation of Haryana","हरियाणा का परिचय एवं गठन"],
-    ["Geography of Haryana","हरियाणा का भूगोल"],
-    ["History of Haryana","हरियाणा का इतिहास"],
-    ["Ancient Sites and Archaeology","प्राचीन स्थल एवं पुरातत्व"],
-    ["Art, Culture and Traditions","कला, संस्कृति एवं परंपराएँ"],
-    ["Fairs, Festivals and Folk Dances","मेले, त्योहार एवं लोकनृत्य"],
-    ["Language and Literature","भाषा एवं साहित्य"],
-    ["Agriculture, Economy and Industries","कृषि, अर्थव्यवस्था एवं उद्योग"],
-    ["Haryana Polity and Administration","हरियाणा की राजनीति एवं प्रशासन"],
-    ["Sports, Awards and Achievements","खेल, पुरस्कार एवं उपलब्धियाँ"],
-    ["Important Personalities of Haryana","हरियाणा की प्रमुख विभूतियाँ"],
-    ["Haryana Current Affairs","हरियाणा समसामयिकी"]
-];
+function setMessage(message) {
+    document.getElementById("chapterList").innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "message";
+    box.textContent = message;
+    document.getElementById("chapterList").appendChild(box);
+}
+
+async function loadChapters() {
+    setMessage(hindi ? "अध्याय लोड हो रहे हैं..." : "Loading chapters...");
+
+    const { data, error } = await db
+        .from("chapters")
+        .select("id, chapter_number, title_en, title_hi")
+        .eq("subject", subject)
+        .eq("is_published", true)
+        .order("chapter_number", { ascending: true });
+
+    if (error) {
+        console.error("Supabase error:", error);
+        document.getElementById("chapterCount").textContent = "—";
+        document.getElementById("countText").textContent =
+            hindi ? "अध्याय लोड नहीं हो सके।" : "Unable to load chapters.";
+        setMessage(
+            hindi
+            ? "डेटाबेस से कनेक्शन नहीं हो पाया। कृपया बाद में प्रयास करें।"
+            : "Could not connect to the database. Please check your connection and try again."
+        );
+        return;
+    }
+
+    chapters = data || [];
+    renderChapters();
+}
 
 function renderChapters() {
     const list = document.getElementById("chapterList");
@@ -186,16 +228,29 @@ function renderChapters() {
         ? (type === "notes" ? "अध्ययन नोट्स के अध्याय" : "अभ्यास प्रश्नों के अध्याय")
         : (type === "notes" ? "Study Notes Chapters" : "Practice Questions Chapters");
 
+    const total = chapters.length;
+
     document.getElementById("chapterCount").textContent =
-        hindi ? "12 में से 1 उपलब्ध" : "1 / 12";
+        hindi ? `${total} अध्याय उपलब्ध` : `${total} Chapters Available`;
 
     document.getElementById("countText").textContent =
         hindi
-        ? "12 नियोजित अध्यायों में से 1 अध्याय उपलब्ध है।"
-        : "1 chapter available out of 12 planned chapters.";
+        ? `कुल ${total} प्रकाशित अध्याय उपलब्ध हैं।`
+        : `${total} published chapters are available.`;
 
-    chapters.forEach((chapter, index) => {
-        const available = index === 0;
+    document.getElementById("progressBar").style.width =
+        Math.min((total / 12) * 100, 100) + "%";
+
+    if (total === 0) {
+        setMessage(
+            hindi
+            ? "अभी कोई अध्याय प्रकाशित नहीं है। जल्द वापस आएँ!"
+            : "No chapters have been published yet. Please check again soon!"
+        );
+        return;
+    }
+
+    chapters.forEach(chapter => {
         const item = document.createElement("div");
         item.className = "chapter";
 
@@ -203,32 +258,29 @@ function renderChapters() {
         const title = document.createElement("strong");
         const description = document.createElement("p");
 
-        title.textContent = (index + 1) + ". " + chapter[hindi ? 1 : 0];
+        title.textContent =
+            chapter.chapter_number + ". " +
+            (hindi ? (chapter.title_hi || chapter.title_en) : chapter.title_en);
 
-        description.textContent = available
-            ? (hindi ? "उपलब्ध" : "Available")
-            : (hindi ? "जल्द उपलब्ध होगा" : "Coming soon");
+        description.textContent = hindi ? "उपलब्ध" : "Published and available";
 
         info.append(title, description);
 
         const button = document.createElement("button");
-        button.textContent = available
-            ? (hindi ? "खोलें" : "Open")
-            : (hindi ? "जल्द" : "Coming soon");
+        button.textContent = hindi ? "खोलें" : "Open";
 
-        button.disabled = !available;
-
-        if (available) {
-            button.onclick = () => {
-                if (type === "notes") {
-                    window.location.href = "chapter.html?chapter=1";
-                } else {
-                    alert(hindi
-                        ? "अध्याय 1 का अभ्यास टेस्ट जल्द उपलब्ध होगा।"
-                        : "Chapter 1 practice test will be available soon.");
-                }
-            };
-        }
+        button.onclick = () => {
+            if (type === "notes") {
+                window.location.href =
+                    "chapter.html?chapter=" + encodeURIComponent(chapter.chapter_number);
+            } else {
+                alert(
+                    hindi
+                    ? "अभ्यास प्रश्नों का पेज अगले चरण में जोड़ा जाएगा।"
+                    : "The practice questions page will be connected in the next step."
+                );
+            }
+        };
 
         item.append(info, button);
         list.appendChild(item);
@@ -237,6 +289,7 @@ function renderChapters() {
 
 function changeLanguage() {
     hindi = !hindi;
+
     document.getElementById("langBtn").textContent =
         hindi ? "English" : "हिन्दी";
 
@@ -251,8 +304,10 @@ function changeLanguage() {
 
 function toggleDark() {
     document.body.classList.toggle("dark");
+
     const dark = document.body.classList.contains("dark");
     document.getElementById("darkBtn").textContent = dark ? "☀️" : "🌙";
+
     localStorage.setItem("padhvantaDark", dark);
 }
 
@@ -262,6 +317,7 @@ if (localStorage.getItem("padhvantaDark") === "true") {
 }
 
 renderChapters();
+loadChapters();
 </script>
 
 </body>
