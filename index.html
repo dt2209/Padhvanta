@@ -510,7 +510,10 @@ function searchSubjects() {
     document.getElementById("noResults").style.display =
         visible === 0 ? "block" : "none";
 }
-open subject()
+function openSubject(subject) {
+    window.location.href =
+        "subject.html?subject=" + encodeURIComponent(subject);
+}
 </script>
 
 </body>
