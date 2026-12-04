@@ -274,11 +274,10 @@ function renderChapters() {
                 window.location.href =
                     "chapter.html?chapter=" + encodeURIComponent(chapter.chapter_number);
             } else {
-                alert(
-                    hindi
-                    ? "अभ्यास प्रश्नों का पेज अगले चरण में जोड़ा जाएगा।"
-                    : "The practice questions page will be connected in the next step."
-                );
+    window.location.href =
+        "practice.html?chapter=" +
+        encodeURIComponent(chapter.chapter_number) +
+        "&subject=" + encodeURIComponent(subject);
             }
         };
 
