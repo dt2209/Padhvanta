@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padhvanta | Practice Quiz</title>
+
+<style>
+:root {
+    --bg:#f4f6fa; --card:#fff; --text:#172b40;
+    --muted:#64748b; --primary:#123b56;
+    --accent:#ed8b25; --border:#e2e8f0;
+}
+body.dark {
+    --bg:#101923; --card:#1c2937; --text:#edf2f7;
+    --muted:#a9b7c7; --border:#354456;
+}
+* {box-sizing:border-box}
+body {
+    margin:0; font-family:Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+}
+header {
+    background:var(--primary); color:white;
+    padding:20px 5%;
+}
+.container {max-width:850px; margin:auto; padding:25px 16px}
+.back {
+    display:inline-block; margin-bottom:20px;
+    color:var(--primary); text-decoration:none; font-weight:bold;
+}
+body.dark .back {color:#9ccaff}
+.controls {float:right}
+.controls button {
+    background:white; color:var(--primary);
+    border:0; padding:9px; border-radius:6px; margin-left:4px;
+}
+.card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:20px; margin-bottom:16px;
+}
+.question {font-weight:bold; font-size:17px; margin-bottom:15px}
+.option {
+    display:flex; align-items:flex-start; gap:10px;
+    padding:12px; border:1px solid var(--border);
+    border-radius:8px; margin:9px 0; cursor:pointer;
+}
+.option input {margin-top:3px}
+.option:has(input:checked) {border-color:var(--accent)}
+button.action {
+    background:var(--primary); color:white; border:0;
+    border-radius:7px; padding:12px 18px; cursor:pointer;
+    font-size:15px; margin:5px 5px 5px 0;
+}
+button:disabled {opacity:.5; cursor:not-allowed}
+.muted {color:var(--muted)}
+.result {
+    font-size:20px; font-weight:bold; color:var(--accent);
+}
+.explanation {
+    background:var(--bg); border-radius:8px;
+    padding:12px; margin-top:12px;
+}
+.correct {border-left:4px solid #159b83}
+.incorrect {border-left:4px solid #d9534f}
+footer {
+    background:#0a293e; color:white; text-align:center;
+    padding:22px; margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="controls">
+        <button onclick="changeLanguage()" id="langBtn">हिन्दी</button>
+        <button onclick="toggleDark()" id="darkBtn">🌙</button>
+    </div>
+    <h1>PADHVANTA 🇮🇳</h1>
+    <small>Learn • Practice • Succeed</small>
+</header>
+
+<main class="container">
+
+<a class="back" id="backLink" href="chapters.html?type=practice">
+← Back to Chapters
+</a>
+
+<h2 id="heading">Haryana GK Practice Quiz</h2>
+<p class="muted" id="subheading">Test your knowledge chapter by chapter.</p>
+
+<div id="quizInfo" class="card">
+    Loading quiz...
+</div>
+
+<div id="quizArea"></div>
+
+<div id="resultArea"></div>
+
+</main>
+
+<footer>
+    <strong>PADHVANTA 🇮🇳</strong>
+    <p>Learn • Practice • Succeed</p>
+    <p>© 2026 Padhvanta</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// COPY THE SAME WORKING DETAILS FROM chapter.html
+const SUPABASE_URL = "https://ixntqxcoxwavnyhooyqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zVwd5B_D7nbmKh7CpZGmZg_X_kTLIGz.";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const params = new URLSearchParams(location.search);
+const chapterNumber = Number(params.get("chapter")) || 1;
+const subject = params.get("subject") || "Haryana GK";
+
+let hindi = false;
+let questions = [];
+let submitted = false;
+
+const info = document.getElementById("quizInfo");
+const area = document.getElementById("quizArea");
+const resultArea = document.getElementById("resultArea");
+
+function message(text) {
+    info.textContent = text;
+}
+
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+async function loadQuiz() {
+    message("Loading quiz...");
+
+    const {data: chapter, error: chapterError} = await db
+        .from("chapters")
+        .select("id, title_en, title_hi, chapter_number")
+        .eq("subject", subject)
+        .eq("chapter_number", chapterNumber)
+        .eq("is_published", true)
+        .maybeSingle();
+
+    if (chapterError) {
+        console.error(chapterError);
+        message("Database error: " + chapterError.message);
+        return;
+    }
+
+    if (!chapter) {
+        message("This chapter is not published yet.");
+        return;
+    }
+
+    const {data, error} = await db
+        .from("questions")
+        .select("id, question_en, question_hi, option_a_en, option_b_en, option_c_en, option_d_en, correct_option, explanation_en, explanation_hi")
+        .eq("chapter_id", chapter.id)
+        .eq("is_published", true)
+        .order("id", {ascending:true});
+
+    if (error) {
+        console.error(error);
+        message("Could not load questions: " + error.message);
+        return;
+    }
+
+    questions = data || [];
+
+    if (!questions.length) {
+        message("No published questions are available in this chapter yet.");
+        return;
+    }
+
+    document.getElementById("heading").textContent =
+        "Haryana GK – " + (chapter.title_en || "Practice Quiz");
+
+    document.getElementById("subheading").textContent =
+        questions.length + " questions available";
+
+    document.getElementById("backLink").href =
+        "chapters.html?type=practice&subject=" + encodeURIComponent(subject);
+
+    renderQuiz();
+}
+
+function renderQuiz() {
+    area.innerHTML = "";
+    resultArea.innerHTML = "";
+    submitted = false;
+
+    message(
+        hindi
+        ? questions.length + " प्रश्न उपलब्ध हैं। सभी प्रश्नों के उत्तर चुनें।"
+        : questions.length + " questions. Select one answer for each question."
+    );
+
+    questions.forEach((q, index) => {
+        const card = el("div", "card");
+        const question = el("div", "question",
+            (index + 1) + ". " +
+            (hindi ? (q.question_hi || q.question_en) : q.question_en)
+        );
+        card.appendChild(question);
+
+        ["A","B","C","D"].forEach(letter => {
+            const field = "option_" + letter.toLowerCase() + "_en";
+            const label = el("label", "option");
+            const radio = document.createElement("input");
+
+            radio.type = "radio";
+            radio.name = "question_" + q.id;
+            radio.value = letter;
+
+            const text = el("span", "", letter + ". " + (q[field] || ""));
+            label.append(radio, text);
+            card.appendChild(label);
+        });
+
+        area.appendChild(card);
+    });
+
+    const submit = el("button", "action", hindi ? "टेस्ट जमा करें" : "Submit Quiz");
+    submit.onclick = submitQuiz;
+    area.appendChild(submit);
+}
+
+function submitQuiz() {
+    if (submitted) return;
+
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach(q => {
+        const selected = document.querySelector(
+            'input[name="question_' + q.id + '"]:checked'
+        );
+        if (!selected) unanswered++;
+    });
+
+    if (unanswered > 0) {
+        alert(
+            hindi
+            ? unanswered + " प्रश्नों के उत्तर बाकी हैं।"
+            : unanswered + " question(s) are unanswered."
+        );
+        return;
+    }
+
+    submitted = true;
+    resultArea.innerHTML = "";
+
+    questions.forEach((q, index) => {
+        const selected = document.querySelector(
+            'input[name="question_' + q.id + '"]:checked'
+        );
+
+        const isCorrect = selected.value === q.correct_option;
+        if (isCorrect) score++;
+
+        const card = el("div", "card " + (isCorrect ? "correct" : "incorrect"));
+
+        card.appendChild(el("div", "question",
+            (index + 1) + ". " +
+            (hindi ? (q.question_hi || q.question_en) : q.question_en)
+        ));
+
+        card.appendChild(el("p", "",
+            (isCorrect
+                ? (hindi ? "सही उत्तर!" : "Correct answer!")
+                : (hindi ? "गलत उत्तर" : "Incorrect")) +
+            " | " +
+            (hindi ? "आपका उत्तर: " : "Your answer: ") +
+            selected.value
+        ));
+
+        card.appendChild(el("p", "",
+            (hindi ? "सही विकल्प: " : "Correct option: ") +
+            q.correct_option
+        ));
+
+        const explanation = hindi
+            ? (q.explanation_hi || q.explanation_en)
+            : q.explanation_en;
+
+        if (explanation) {
+            card.appendChild(el("div", "explanation",
+                (hindi ? "व्याख्या: " : "Explanation: ") + explanation
+            ));
+        }
+
+        resultArea.appendChild(card);
+    });
+
+    const percentage = Math.round(score / questions.length * 100);
+
+    const result = el("div", "card");
+    result.appendChild(el("h2", "result",
+        hindi ? "आपका परिणाम" : "Your Result"
+    ));
+    result.appendChild(el("div", "result",
+        score + " / " + questions.length
+    ));
+    result.appendChild(el("p", "",
+        (hindi ? "प्रतिशत: " : "Percentage: ") + percentage + "%"
+    ));
+    result.appendChild(el("p", "muted",
+        hindi ? "सभी उत्तरों और व्याख्याओं की समीक्षा करें।"
+              : "Review your answers and explanations above."
+    ));
+
+    const retry = el("button", "action", hindi ? "दोबारा प्रयास करें" : "Try Again");
+    retry.onclick = renderQuiz;
+    result.appendChild(retry);
+
+    resultArea.prepend(result);
+
+    area.innerHTML = "";
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function changeLanguage() {
+    hindi = !hindi;
+    document.getElementById("langBtn").textContent =
+        hindi ? "English" : "हिन्दी";
+
+    document.documentElement.lang = hindi ? "hi" : "en";
+    renderQuiz();
+}
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+    const dark = document.body.classList.contains("dark");
+    document.getElementById("darkBtn").textContent = dark ? "☀️" : "🌙";
+    localStorage.setItem("padhvantaDark", dark);
+}
+
+if (localStorage.getItem("padhvantaDark") === "true") {
+    document.body.classList.add("dark");
+    document.getElementById("darkBtn").textContent = "☀️";
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
