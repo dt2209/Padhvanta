@@ -1,122 +1,121 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Padhvanta | Haryana GK Chapter 1</title>
+<title>Padhvanta | Study Notes</title>
 
 <style>
 :root {
-    --bg: #f4f6fa;
-    --card: #ffffff;
-    --text: #172b40;
-    --muted: #64748b;
-    --primary: #123b56;
-    --accent: #ed8b25;
-    --border: #e2e8f0;
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --text:#172b40;
+    --muted:#64748b;
+    --primary:#123b56;
+    --accent:#ed8b25;
+    --border:#e2e8f0;
 }
-
 body.dark {
-    --bg: #101923;
-    --card: #1c2937;
-    --text: #edf2f7;
-    --muted: #a9b7c7;
-    --primary: #233d55;
-    --border: #354456;
+    --bg:#101923;
+    --card:#1c2937;
+    --text:#edf2f7;
+    --muted:#a9b7c7;
+    --primary:#233d55;
+    --border:#354456;
 }
-
-* { box-sizing: border-box; }
-
+* { box-sizing:border-box; }
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
 }
-
 header {
-    background: var(--primary);
-    color: white;
-    padding: 18px 5%;
+    background:var(--primary);
+    color:white;
+    padding:18px 5%;
 }
-
-header h1 { margin: 0 0 5px; }
-
+header h1 { margin:0 0 5px; }
 .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
 }
-
 button {
-    cursor: pointer;
-    border: none;
-    border-radius: 7px;
-    padding: 10px 14px;
-    font-size: 14px;
+    cursor:pointer;
+    border:none;
+    border-radius:7px;
+    padding:10px 14px;
+    font-size:14px;
 }
-
 .controls button {
-    background: white;
-    color: #123b56;
+    background:white;
+    color:#123b56;
 }
-
 .container {
-    max-width: 900px;
-    margin: auto;
-    padding: 25px 16px;
+    max-width:900px;
+    margin:auto;
+    padding:25px 16px;
 }
-
 .back {
-    display: inline-block;
-    color: var(--primary);
-    margin-bottom: 20px;
-    text-decoration: none;
-    font-weight: bold;
+    display:inline-block;
+    color:var(--primary);
+    margin-bottom:20px;
+    text-decoration:none;
+    font-weight:bold;
 }
-
-body.dark .back { color: #9ccaff; }
-
+body.dark .back { color:#9ccaff; }
 .chapter-heading {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 22px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    margin-bottom:22px;
 }
-
-.chapter-heading h2 { color: var(--accent); }
-
+.chapter-heading h2 { color:var(--accent); }
 .section {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px;
+    margin-bottom:18px;
 }
-
-.section h3 { margin-top: 0; }
-
-.section p, .section li {
-    line-height: 1.8;
+.section h3 { margin-top:0; }
+.note-content {
+    line-height:1.9;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
 }
-
-.muted { color: var(--muted); }
-
+.muted { color:var(--muted); }
+.message {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    color:var(--muted);
+}
+.pdf-link {
+    display:inline-block;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    padding:11px 16px;
+    border-radius:7px;
+    margin-top:10px;
+}
 footer {
-    background: #0a293e;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    margin-top: 30px;
+    background:#0a293e;
+    color:white;
+    text-align:center;
+    padding:22px;
+    margin-top:30px;
 }
-
 @media(max-width:600px) {
-    .container { padding: 20px 13px; }
-    .section, .chapter-heading { padding: 17px; }
+    .container { padding:20px 13px; }
+    .section,.chapter-heading { padding:17px; }
 }
 </style>
 </head>
@@ -129,7 +128,6 @@ footer {
             <h1>PADHVANTA 🇮🇳</h1>
             <small>Learn • Practice • Succeed</small>
         </div>
-
         <div class="controls">
             <button onclick="changeLanguage()" id="langBtn">हिन्दी</button>
             <button onclick="toggleDark()" id="darkBtn">🌙 Dark</button>
@@ -139,108 +137,19 @@ footer {
 
 <main class="container">
 
-    <a class="back" href="subject.html?subject=Haryana%20GK"
-       data-en="← Back to Haryana GK"
-       data-hi="← हरियाणा सामान्य ज्ञान पर वापस जाएँ">
-       ← Back to Haryana GK
+    <a class="back" href="chapters.html?type=notes"
+       id="backLink">
+       ← Back to Chapters
     </a>
 
     <div class="chapter-heading">
-        <p class="muted"
-           data-en="HARYANA GENERAL KNOWLEDGE • CHAPTER 1"
-           data-hi="हरियाणा सामान्य ज्ञान • अध्याय 1">
-           HARYANA GENERAL KNOWLEDGE • CHAPTER 1
-        </p>
-
-        <h2 data-en="Introduction and Formation of Haryana"
-            data-hi="हरियाणा का परिचय एवं गठन">
-            Introduction and Formation of Haryana
-        </h2>
-
-        <p data-en="Learn about the formation and basic identity of Haryana."
-           data-hi="हरियाणा के गठन और उसकी मूल पहचान के बारे में जानें।">
-           Learn about the formation and basic identity of Haryana.
-        </p>
+        <p class="muted" id="chapterLabel">HARYANA GENERAL KNOWLEDGE</p>
+        <h2 id="chapterTitle">Loading chapter...</h2>
+        <p id="chapterDescription">Loading study material...</p>
     </div>
 
-    <div class="section">
-        <h3 data-en="1. Introduction to Haryana"
-            data-hi="1. हरियाणा का परिचय">
-            1. Introduction to Haryana
-        </h3>
-
-        <p data-en="Haryana is a state in northern India. It was formed on 1 November 1966 after the reorganisation of the former state of Punjab."
-           data-hi="हरियाणा उत्तर भारत का एक राज्य है। इसका गठन 1 नवंबर 1966 को तत्कालीन पंजाब राज्य के पुनर्गठन के बाद हुआ था।">
-           Haryana is a state in northern India. It was formed on 1 November 1966 after the reorganisation of the former state of Punjab.
-        </p>
-    </div>
-
-    <div class="section">
-        <h3 data-en="2. Formation of Haryana"
-            data-hi="2. हरियाणा का गठन">
-            2. Formation of Haryana
-        </h3>
-
-        <ul>
-            <li data-en="Formation date: 1 November 1966"
-                data-hi="गठन की तिथि: 1 नवंबर 1966">
-                Formation date: 1 November 1966
-            </li>
-
-            <li data-en="Haryana was separated from the former Punjab state."
-                data-hi="हरियाणा को तत्कालीन पंजाब राज्य से अलग किया गया था।">
-                Haryana was separated from the former Punjab state.
-            </li>
-
-            <li data-en="The reorganisation took place under the Punjab Reorganisation Act, 1966."
-                data-hi="यह पुनर्गठन पंजाब पुनर्गठन अधिनियम, 1966 के अंतर्गत हुआ।">
-                The reorganisation took place under the Punjab Reorganisation Act, 1966.
-            </li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h3 data-en="3. Important Facts"
-            data-hi="3. महत्वपूर्ण तथ्य">
-            3. Important Facts
-        </h3>
-
-        <ul>
-            <li data-en="Haryana is located in northern India."
-                data-hi="हरियाणा भारत के उत्तरी भाग में स्थित है।">
-                Haryana is located in northern India.
-            </li>
-
-            <li data-en="Chandigarh serves as the capital of both Haryana and Punjab."
-                data-hi="चंडीगढ़ हरियाणा और पंजाब दोनों की राजधानी है।">
-                Chandigarh serves as the capital of both Haryana and Punjab.
-            </li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h3 data-en="4. Quick Revision"
-            data-hi="4. त्वरित पुनरावृत्ति">
-            4. Quick Revision
-        </h3>
-
-        <p data-en="Haryana was formed on 1 November 1966 under the Punjab Reorganisation Act, 1966."
-           data-hi="हरियाणा का गठन 1 नवंबर 1966 को पंजाब पुनर्गठन अधिनियम, 1966 के अंतर्गत हुआ था।">
-           Haryana was formed on 1 November 1966 under the Punjab Reorganisation Act, 1966.
-        </p>
-    </div>
-
-    <div class="section">
-        <h3 data-en="Study Resources"
-            data-hi="अध्ययन सामग्री">
-            Study Resources
-        </h3>
-
-        <p class="muted"
-           data-en="Chapter PDF and practice MCQs will be added here."
-           data-hi="इस अध्याय की PDF और अभ्यास प्रश्न यहाँ जोड़े जाएँगे।">
-           Chapter PDF and practice MCQs will be added here.
-        </p>
+    <div id="notesList">
+        <div class="message">Loading study notes...</div>
     </div>
 
 </main>
@@ -251,22 +160,172 @@ footer {
     <p>© 2026 Padhvanta</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+// YOUR SUPABASE PROJECT DETAILS
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const params = new URLSearchParams(window.location.search);
+const chapterNumber = Number(params.get("chapter")) || 1;
+const subject = params.get("subject") || "Haryana GK";
+
 let hindi = false;
+let chapterData = null;
+let notesData = [];
+
+function makeElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+}
+
+function setMessage(message) {
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+    list.appendChild(makeElement("div", "message", message));
+}
+
+async function loadChapter() {
+
+    setMessage(hindi ? "अध्याय लोड हो रहा है..." : "Loading chapter...");
+
+    const { data: chapter, error: chapterError } = await db
+        .from("chapters")
+        .select("id, chapter_number, title_en, title_hi")
+        .eq("subject", subject)
+        .eq("chapter_number", chapterNumber)
+        .eq("is_published", true)
+        .maybeSingle();
+
+    if (chapterError) {
+        console.error(chapterError);
+        setMessage(hindi
+            ? "अध्याय लोड नहीं हो सका। कृपया बाद में प्रयास करें।"
+            : "Unable to load this chapter. Please try again later."
+        );
+        return;
+    }
+
+    if (!chapter) {
+        document.getElementById("chapterTitle").textContent =
+            hindi ? "अध्याय उपलब्ध नहीं है" : "Chapter not available";
+
+        setMessage(hindi
+            ? "यह अध्याय अभी प्रकाशित नहीं किया गया है।"
+            : "This chapter has not been published yet."
+        );
+        return;
+    }
+
+    chapterData = chapter;
+
+    const { data: notes, error: notesError } = await db
+        .from("notes")
+        .select("id, title_en, title_hi, content_en, content_hi, pdf_url")
+        .eq("chapter_id", chapter.id)
+        .eq("is_published", true)
+        .order("created_at", { ascending: true });
+
+    if (notesError) {
+        console.error(notesError);
+        setMessage(hindi
+            ? "नोट्स लोड नहीं हो सके।"
+            : "Unable to load study notes."
+        );
+        return;
+    }
+
+    notesData = notes || [];
+    renderPage();
+}
+
+function renderPage() {
+
+    if (!chapterData) return;
+
+    document.getElementById("chapterTitle").textContent =
+        (hindi ? chapterData.title_hi : chapterData.title_en)
+        || chapterData.title_en;
+
+    document.getElementById("chapterLabel").textContent =
+        hindi
+        ? "हरियाणा सामान्य ज्ञान • अध्याय " + chapterNumber
+        : "HARYANA GENERAL KNOWLEDGE • CHAPTER " + chapterNumber;
+
+    document.getElementById("chapterDescription").textContent =
+        hindi
+        ? "इस अध्याय के अध्ययन नोट्स नीचे दिए गए हैं।"
+        : "Study notes and resources for this chapter are given below.";
+
+    document.getElementById("backLink").textContent =
+        hindi ? "← अध्यायों पर वापस जाएँ" : "← Back to Chapters";
+
+    const list = document.getElementById("notesList");
+    list.innerHTML = "";
+
+    if (notesData.length === 0) {
+        setMessage(hindi
+            ? "इस अध्याय के नोट्स अभी प्रकाशित नहीं हुए हैं। जल्द वापस आएँ!"
+            : "No study notes have been published for this chapter yet. Please check again soon!"
+        );
+        return;
+    }
+
+    notesData.forEach((note, index) => {
+
+        const section = makeElement("section", "section");
+
+        const title = makeElement(
+            "h3",
+            "",
+            (index + 1) + ". " +
+            ((hindi ? note.title_hi : note.title_en) || note.title_en || "Study Notes")
+        );
+
+        section.appendChild(title);
+
+        const content = hindi
+            ? (note.content_hi || note.content_en)
+            : (note.content_en || note.content_hi);
+
+        if (content) {
+            section.appendChild(
+                makeElement("div", "note-content", content)
+            );
+        }
+
+        if (note.pdf_url) {
+            const pdfButton = makeElement(
+                "a",
+                "pdf-link",
+                hindi ? "📄 PDF खोलें / डाउनलोड करें" : "📄 Open / Download PDF"
+            );
+
+            pdfButton.href = note.pdf_url;
+            pdfButton.target = "_blank";
+            pdfButton.rel = "noopener noreferrer";
+
+            section.appendChild(pdfButton);
+        }
+
+        list.appendChild(section);
+    });
+}
 
 function changeLanguage() {
     hindi = !hindi;
-
-    document.querySelectorAll("[data-en]").forEach(element => {
-        element.textContent = hindi
-            ? element.dataset.hi
-            : element.dataset.en;
-    });
 
     document.getElementById("langBtn").textContent =
         hindi ? "English" : "हिन्दी";
 
     document.documentElement.lang = hindi ? "hi" : "en";
+
+    renderPage();
 }
 
 function toggleDark() {
@@ -284,6 +343,8 @@ if (localStorage.getItem("padhvantaDark") === "true") {
     document.body.classList.add("dark");
     document.getElementById("darkBtn").textContent = "☀️ Light";
 }
+
+loadChapter();
 </script>
 
 </body>
