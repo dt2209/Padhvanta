@@ -1,17 +1,19 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Padhvanta Admin Dashboard</title>
+<title>Padhvanta | Admin Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;color:#123b56;font-family:Arial,sans-serif}
 header{background:#123b56;color:white;padding:18px}
 header h2{margin:0}
-main{max-width:950px;margin:25px auto;padding:15px}
+main{max-width:1000px;margin:25px auto;padding:15px}
 .card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 12px #0001}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
 textarea{min-height:110px;resize:vertical}
@@ -23,25 +25,38 @@ nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
 nav button{flex:1;min-width:100px}
 .panel{display:none}
 .panel.active{display:block}
-.item{border:1px solid #e2e8f0;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
+.item{border:1px solid #e2e8f0;padding:13px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}
 .item strong{display:block;margin-bottom:5px}
-.small{color:#64748b;font-size:13px}
+.small{color:#64748b;font-size:13px;line-height:1.5}
 .status{margin:12px 0;font-weight:bold;overflow-wrap:anywhere}
 .success{color:green}
 .error{color:#dc2626}
 .check{display:flex;align-items:center;gap:8px;margin:10px 0}
 .check input{width:auto;margin:0}
+.subject-box{background:#eaf1f7;padding:15px;border-radius:9px;margin-bottom:18px}
+.subject-box label{font-weight:bold}
+.subject-box select{margin-bottom:0}
 #dashboard{display:none}
+.section-title{margin-top:0}
+hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
+@media(max-width:600px){
+ main{padding:10px}
+ .card{padding:15px}
+ nav button{min-width:85px;font-size:13px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <h2>Padhvanta Admin</h2>
-<p>Content Management Dashboard</p>
+<p>One Dashboard • All 8 Subjects</p>
 </header>
 
 <main>
+
+<!-- LOGIN -->
 <div id="loginBox" class="card">
 <h2>Administrator Login</h2>
 <input id="email" type="email" placeholder="Admin email">
@@ -50,34 +65,55 @@ nav button{flex:1;min-width:100px}
 <div id="loginStatus" class="status"></div>
 </div>
 
+<!-- DASHBOARD -->
 <div id="dashboard">
+
 <div class="card">
 <strong>Welcome, Administrator!</strong>
-<p class="small">Manage your website content below.</p>
+<p class="small">Manage all Padhvanta subjects from one place.</p>
 <button class="secondary" onclick="logout()">Logout</button>
 <div id="status" class="status"></div>
+</div>
+
+<!-- SUBJECT SELECTOR -->
+<div class="card subject-box">
+<label for="subjectSelect">SELECT SUBJECT</label>
+<select id="subjectSelect" onchange="changeSubject()">
+<option value="Haryana GK">Haryana GK</option>
+<option value="History">History</option>
+<option value="Geography">Geography</option>
+<option value="Indian Polity">Indian Polity</option>
+<option value="Reasoning">Reasoning</option>
+<option value="Current Affairs">Current Affairs</option>
+<option value="Mock Tests">Mock Tests</option>
+<option value="HSSC Preparation">HSSC Preparation</option>
+</select>
+<p class="small">All content you add below will belong to this selected subject.</p>
 </div>
 
 <nav>
 <button onclick="showPanel('chapters')">Chapters</button>
 <button onclick="showPanel('notes')">Study Notes</button>
-<button onclick="showPanel('questions')">MCQs</button>
+<button onclick="showPanel('questions')">Practice MCQs</button>
 </nav>
 
-<!-- CHAPTER MANAGEMENT -->
+<!-- CHAPTERS -->
 <section id="chapters" class="panel active">
+
 <div class="card">
-<h2>Manage Chapters</h2>
+<h2 class="section-title">Manage Chapters</h2>
+<p class="small">Subject: <strong id="chapterSubjectLabel">Haryana GK</strong></p>
+
 <input type="hidden" id="chapterId">
 
 <label>Chapter Number</label>
 <input type="number" id="chapterNumber" min="1" placeholder="Example: 1">
 
 <label>Chapter Title (English)</label>
-<input id="chapterEn" placeholder="Introduction to Haryana">
+<input id="chapterEn" placeholder="Enter chapter title">
 
 <label>Chapter Title (Hindi)</label>
-<input id="chapterHi" placeholder="हरियाणा का परिचय">
+<input id="chapterHi" placeholder="अध्याय का नाम लिखें">
 
 <label class="check">
 <input type="checkbox" id="chapterPublished">
@@ -87,16 +123,21 @@ Publish this chapter
 <button onclick="saveChapter()">Save Chapter</button>
 <button class="secondary" onclick="resetChapter()">Clear</button>
 </div>
+
 <div class="card">
-<h3>Existing Chapters</h3>
+<h3>Chapters in Selected Subject</h3>
 <div id="chapterList">Loading...</div>
 </div>
+
 </section>
 
-<!-- NOTES MANAGEMENT -->
+<!-- NOTES -->
 <section id="notes" class="panel">
+
 <div class="card">
-<h2>Manage Study Notes</h2>
+<h2 class="section-title">Manage Study Notes</h2>
+<p class="small">Subject: <strong id="notesSubjectLabel">Haryana GK</strong></p>
+
 <input type="hidden" id="noteId">
 <input type="hidden" id="oldPdf">
 
@@ -104,18 +145,18 @@ Publish this chapter
 <select id="noteChapter"></select>
 
 <label>Notes Title (English)</label>
-<input id="noteTitleEn" placeholder="Introduction to Haryana">
+<input id="noteTitleEn" placeholder="Notes title">
 
 <label>Notes Title (Hindi)</label>
-<input id="noteTitleHi" placeholder="हरियाणा का परिचय">
+<input id="noteTitleHi" placeholder="नोट्स का शीर्षक">
 
 <label>Notes Content (English)</label>
-<textarea id="noteContentEn" placeholder="Write your English notes here..."></textarea>
+<textarea id="noteContentEn" placeholder="Write English notes here..."></textarea>
 
 <label>Notes Content (Hindi)</label>
 <textarea id="noteContentHi" placeholder="यहाँ हिंदी नोट्स लिखें..."></textarea>
 
-<label>Upload PDF (optional)</label>
+<label>Upload PDF (Optional)</label>
 <input type="file" id="pdfFile" accept=".pdf,application/pdf">
 
 <label class="check">
@@ -128,15 +169,19 @@ Publish these notes
 </div>
 
 <div class="card">
-<h3>Existing Notes</h3>
+<h3>Notes in Selected Subject</h3>
 <div id="notesList">Loading...</div>
 </div>
+
 </section>
 
-<!-- MCQ MANAGEMENT -->
+<!-- QUESTIONS -->
 <section id="questions" class="panel">
+
 <div class="card">
-<h2>Manage Practice Questions</h2>
+<h2 class="section-title">Manage Practice Questions</h2>
+<p class="small">Subject: <strong id="questionsSubjectLabel">Haryana GK</strong></p>
+
 <input type="hidden" id="questionId">
 
 <label>Select Chapter</label>
@@ -146,7 +191,7 @@ Publish these notes
 <textarea id="questionEn" placeholder="Enter question in English"></textarea>
 
 <label>Question (Hindi)</label>
-<textarea id="questionHi" placeholder="Enter question in Hindi"></textarea>
+<textarea id="questionHi" placeholder="प्रश्न हिंदी में लिखें"></textarea>
 
 <label>Option A</label>
 <input id="optionA" placeholder="Option A">
@@ -185,440 +230,567 @@ Publish this question
 </div>
 
 <div class="card">
-<h3>Existing Questions</h3>
+<h3>Questions in Selected Subject</h3>
 <div id="questionsList">Loading...</div>
 </div>
+
 </section>
 </div>
 </main>
 
 <script>
-// ENTER YOUR EXISTING SUPABASE DETAILS
-const SUPABASE_URL = "https://ixntqxcoxwavnyhooyqz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zVwd5B_D7nbmKh7CpZGmZg_X_kTLIGz";
 
-const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+// YOUR EXISTING SUPABASE CONNECTION
+const SUPABASE_URL = "https://ixntqxcoxwavnyhooyqz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zVwd5B_D7nbmKh7CpDGmZg_X_kTLIGz";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let chapters = [];
+let notes = [];
+let questions = [];
+
+const subjectSelect = document.getElementById("subjectSelect");
+
+function currentSubject(){
+    return subjectSelect.value;
+}
 
 function message(text,type="success"){
- const el=document.getElementById("status");
- el.textContent=text;
- el.className="status "+type;
+    const el=document.getElementById("status");
+    el.textContent=text;
+    el.className="status "+type;
 }
 
 function loginMessage(text,type="error"){
- const el=document.getElementById("loginStatus");
- el.textContent=text;
- el.className="status "+type;
+    const el=document.getElementById("loginStatus");
+    el.textContent=text;
+    el.className="status "+type;
 }
 
 function showPanel(name){
- document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
- document.getElementById(name).classList.add("active");
-}
-
-async function verifyAdmin(user){
- const {data,error}=await db
- .from("admin_users")
- .select("user_id")
- .eq("user_id",user.id)
- .maybeSingle();
-
- if(error){
-  loginMessage("Database error: "+error.message);
-  return false;
- }
-
- if(!data){
-  loginMessage("This account is not authorised.");
-  await db.auth.signOut();
-  return false;
- }
-
- document.getElementById("loginBox").style.display="none";
- document.getElementById("dashboard").style.display="block";
- await refreshAll();
- return true;
+    document.querySelectorAll(".panel").forEach(p=>{
+        p.classList.remove("active");
+    });
+    document.getElementById(name).classList.add("active");
 }
 
 async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+    const email=document.getElementById("email").value.trim();
+    const password=document.getElementById("password").value;
 
- if(!email||!password){
-  loginMessage("Enter email and password.");
-  return;
- }
+    if(!email || !password){
+        loginMessage("Enter email and password.");
+        return;
+    }
 
- loginMessage("Signing in...","success");
+    loginMessage("Signing in...","success");
 
- const {data,error}=await db.auth.signInWithPassword({email,password});
+    const {data,error}=await db.auth.signInWithPassword({
+        email,password
+    });
 
- if(error){
-  loginMessage(error.message);
-  return;
- }
+    if(error){
+        loginMessage(error.message);
+        return;
+    }
 
- await verifyAdmin(data.user);
+    await verifyAdmin(data.user);
+}
+
+async function verifyAdmin(user){
+    const {data,error}=await db
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id",user.id)
+        .maybeSingle();
+
+    if(error){
+        loginMessage("Database error: "+error.message);
+        return false;
+    }
+
+    if(!data){
+        loginMessage("This account is not authorised.");
+        await db.auth.signOut();
+        return false;
+    }
+
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+
+    await refreshAll();
+    return true;
 }
 
 async function logout(){
- await db.auth.signOut();
- document.getElementById("dashboard").style.display="none";
- document.getElementById("loginBox").style.display="block";
- document.getElementById("password").value="";
- loginMessage("You have logged out.","success");
+    await db.auth.signOut();
+
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("loginBox").style.display="block";
+    document.getElementById("password").value="";
+
+    loginMessage("You have logged out.","success");
 }
 
 function addItem(container,title,details,editFunction,deleteFunction){
- const item=document.createElement("div");
- item.className="item";
+    const item=document.createElement("div");
+    item.className="item";
 
- const heading=document.createElement("strong");
- heading.textContent=title;
- item.appendChild(heading);
+    const heading=document.createElement("strong");
+    heading.textContent=title;
+    item.appendChild(heading);
 
- const description=document.createElement("div");
- description.className="small";
- description.textContent=details;
- item.appendChild(description);
+    const description=document.createElement("div");
+    description.className="small";
+    description.textContent=details;
+    item.appendChild(description);
 
- const edit=document.createElement("button");
- edit.className="edit";
- edit.textContent="Edit";
- edit.onclick=editFunction;
- item.appendChild(edit);
+    const edit=document.createElement("button");
+    edit.className="edit";
+    edit.textContent="Edit";
+    edit.onclick=editFunction;
+    item.appendChild(edit);
 
- const del=document.createElement("button");
- del.className="danger";
- del.textContent="Delete";
- del.onclick=deleteFunction;
- item.appendChild(del);
+    const del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete";
+    del.onclick=deleteFunction;
+    item.appendChild(del);
 
- container.appendChild(item);
+    container.appendChild(item);
 }
 
+// SUBJECT CHANGE
+async function changeSubject(){
+    const subject=currentSubject();
+
+    document.getElementById("chapterSubjectLabel").textContent=subject;
+    document.getElementById("notesSubjectLabel").textContent=subject;
+    document.getElementById("questionsSubjectLabel").textContent=subject;
+
+    resetChapter();
+    resetNote();
+    resetQuestion();
+
+    message("Loading "+subject+" content...","success");
+    await refreshAll();
+}
+
+// LOAD EVERYTHING
 async function refreshAll(){
- await loadChapters();
- await loadNotes();
- await loadQuestions();
+    await loadChapters();
+    await loadNotes();
+    await loadQuestions();
 }
 
+// CHAPTER MANAGEMENT
 async function loadChapters(){
- const {data,error}=await db.from("chapters")
- .select("*").order("chapter_number");
+    const {data,error}=await db
+        .from("chapters")
+        .select("*")
+        .eq("subject",currentSubject())
+        .order("chapter_number");
 
- if(error){message(error.message,"error");return;}
+    if(error){
+        message(error.message,"error");
+        return;
+    }
 
- chapters=data||[];
+    chapters=data||[];
 
- const list=document.getElementById("chapterList");
- list.replaceChildren();
+    const list=document.getElementById("chapterList");
+    list.replaceChildren();
 
- const noteSelect=document.getElementById("noteChapter");
- const questionSelect=document.getElementById("questionChapter");
+    const noteSelect=document.getElementById("noteChapter");
+    const questionSelect=document.getElementById("questionChapter");
 
- noteSelect.replaceChildren();
- questionSelect.replaceChildren();
+    [noteSelect,questionSelect].forEach(select=>{
+        select.replaceChildren();
 
- [noteSelect,questionSelect].forEach(select=>{
-  const option=document.createElement("option");
-  option.value="";
-  option.textContent="Choose a chapter";
-  select.appendChild(option);
- });
+        const option=document.createElement("option");
+        option.value="";
+        option.textContent="Choose a chapter";
+        select.appendChild(option);
+    });
 
- chapters.forEach(c=>{
-  [noteSelect,questionSelect].forEach(select=>{
-   const option=document.createElement("option");
-   option.value=c.id;
-   option.textContent=c.chapter_number+". "+c.title_en;
-   select.appendChild(option);
-  });
+    chapters.forEach(c=>{
+        [noteSelect,questionSelect].forEach(select=>{
+            const option=document.createElement("option");
+            option.value=c.id;
+            option.textContent=c.chapter_number+". "+c.title_en;
+            select.appendChild(option);
+        });
 
-  addItem(
-   list,
-   c.chapter_number+". "+c.title_en,
-   (c.title_hi||"")+" | "+(c.is_published?"Published":"Draft"),
-   ()=>editChapter(c),
-   ()=>deleteChapter(c.id)
-  );
- });
+        addItem(
+            list,
+            c.chapter_number+". "+c.title_en,
+            (c.title_hi||"")+" | "+(c.is_published?"Published":"Draft"),
+            ()=>editChapter(c),
+            ()=>deleteChapter(c.id)
+        );
+    });
 
- if(!chapters.length)list.textContent="No chapters added yet.";
+    if(!chapters.length){
+        list.textContent="No chapters added for this subject yet.";
+    }
 }
 
 function resetChapter(){
- document.getElementById("chapterId").value="";
- document.getElementById("chapterNumber").value="";
- document.getElementById("chapterEn").value="";
- document.getElementById("chapterHi").value="";
- document.getElementById("chapterPublished").checked=false;
+    document.getElementById("chapterId").value="";
+    document.getElementById("chapterNumber").value="";
+    document.getElementById("chapterEn").value="";
+    document.getElementById("chapterHi").value="";
+    document.getElementById("chapterPublished").checked=false;
 }
 
 function editChapter(c){
- document.getElementById("chapterId").value=c.id;
- document.getElementById("chapterNumber").value=c.chapter_number;
- document.getElementById("chapterEn").value=c.title_en;
- document.getElementById("chapterHi").value=c.title_hi||"";
- document.getElementById("chapterPublished").checked=c.is_published;
- showPanel("chapters");
- window.scrollTo(0,0);
+    document.getElementById("chapterId").value=c.id;
+    document.getElementById("chapterNumber").value=c.chapter_number;
+    document.getElementById("chapterEn").value=c.title_en;
+    document.getElementById("chapterHi").value=c.title_hi||"";
+    document.getElementById("chapterPublished").checked=c.is_published;
+
+    showPanel("chapters");
+    window.scrollTo(0,0);
 }
 
 async function saveChapter(){
- const id=document.getElementById("chapterId").value;
- const record={
-  chapter_number:Number(document.getElementById("chapterNumber").value),
-  title_en:document.getElementById("chapterEn").value.trim(),
-  title_hi:document.getElementById("chapterHi").value.trim(),
-  is_published:document.getElementById("chapterPublished").checked
- };
+    const id=document.getElementById("chapterId").value;
 
- if(!record.chapter_number||!record.title_en){
-  message("Enter chapter number and English title.","error");
-  return;
- }
+    const record={
+        subject:currentSubject(),
+        chapter_number:Number(document.getElementById("chapterNumber").value),
+        title_en:document.getElementById("chapterEn").value.trim(),
+        title_hi:document.getElementById("chapterHi").value.trim(),
+        is_published:document.getElementById("chapterPublished").checked
+    };
 
- const result=id
- ?await db.from("chapters").update(record).eq("id",id)
- :await db.from("chapters").insert(record);
+    if(!record.chapter_number || !record.title_en){
+        message("Enter chapter number and English title.","error");
+        return;
+    }
 
- if(result.error){message(result.error.message,"error");return;}
+    const result=id
+        ?await db.from("chapters").update(record).eq("id",id)
+        :await db.from("chapters").insert(record);
 
- message("Chapter saved successfully.");
- resetChapter();
- await loadChapters();
+    if(result.error){
+        message(result.error.message,"error");
+        return;
+    }
+
+    message("Chapter saved under "+currentSubject()+".");
+    resetChapter();
+    await refreshAll();
 }
 
 async function deleteChapter(id){
- if(!confirm("Delete this chapter and its notes and questions?"))return;
- const {error}=await db.from("chapters").delete().eq("id",id);
- if(error){message(error.message,"error");return;}
- message("Chapter deleted.");
- await refreshAll();
+    if(!confirm("Delete this chapter and its notes and questions?"))return;
+
+    const {error}=await db.from("chapters").delete().eq("id",id);
+
+    if(error){
+        message(error.message,"error");
+        return;
+    }
+
+    message("Chapter deleted.");
+    await refreshAll();
 }
 
+// NOTES MANAGEMENT
 function resetNote(){
- ["noteId","oldPdf","noteTitleEn","noteTitleHi","noteContentEn","noteContentHi"].forEach(id=>{
-  document.getElementById(id).value="";
- });
- document.getElementById("noteChapter").value="";
- document.getElementById("pdfFile").value="";
- document.getElementById("notePublished").checked=false;
+    ["noteId","oldPdf","noteTitleEn","noteTitleHi",
+     "noteContentEn","noteContentHi"].forEach(id=>{
+        document.getElementById(id).value="";
+    });
+
+    document.getElementById("noteChapter").value="";
+    document.getElementById("pdfFile").value="";
+    document.getElementById("notePublished").checked=false;
 }
 
 function editNote(n){
- document.getElementById("noteId").value=n.id;
- document.getElementById("oldPdf").value=n.pdf_url||"";
- document.getElementById("noteChapter").value=n.chapter_id;
- document.getElementById("noteTitleEn").value=n.title_en;
- document.getElementById("noteTitleHi").value=n.title_hi||"";
- document.getElementById("noteContentEn").value=n.content_en||"";
- document.getElementById("noteContentHi").value=n.content_hi||"";
- document.getElementById("notePublished").checked=n.is_published;
- document.getElementById("pdfFile").value="";
- showPanel("notes");
- window.scrollTo(0,0);
+    document.getElementById("noteId").value=n.id;
+    document.getElementById("oldPdf").value=n.pdf_url||"";
+    document.getElementById("noteChapter").value=n.chapter_id;
+    document.getElementById("noteTitleEn").value=n.title_en;
+    document.getElementById("noteTitleHi").value=n.title_hi||"";
+    document.getElementById("noteContentEn").value=n.content_en||"";
+    document.getElementById("noteContentHi").value=n.content_hi||"";
+    document.getElementById("notePublished").checked=n.is_published;
+    document.getElementById("pdfFile").value="";
+
+    showPanel("notes");
+    window.scrollTo(0,0);
 }
 
 async function saveNote(){
- const id=document.getElementById("noteId").value;
- const chapterId=document.getElementById("noteChapter").value;
- const file=document.getElementById("pdfFile").files[0];
+    const id=document.getElementById("noteId").value;
+    const chapterId=document.getElementById("noteChapter").value;
+    const file=document.getElementById("pdfFile").files[0];
 
- if(!chapterId||!document.getElementById("noteTitleEn").value.trim()){
-  message("Select a chapter and enter a notes title.","error");
-  return;
- }
+    if(!chapterId || !document.getElementById("noteTitleEn").value.trim()){
+        message("Select a chapter and enter a notes title.","error");
+        return;
+    }
 
- let pdfUrl=document.getElementById("oldPdf").value;
+    if(!chapters.some(c=>String(c.id)===String(chapterId))){
+        message("Please select a chapter from the current subject.","error");
+        return;
+    }
 
- if(file){
-  if(file.type!=="application/pdf"){
-   message("Please select a PDF file.","error");
-   return;
-  }
+    let pdfUrl=document.getElementById("oldPdf").value;
 
-  if(file.size>50*1024*1024){
-   message("PDF must be smaller than 50 MB.","error");
-   return;
-  }
+    if(file){
+        if(file.type!=="application/pdf"){
+            message("Please select a PDF file.","error");
+            return;
+        }
 
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=chapterId+"/"+Date.now()+"-"+safeName;
+        if(file.size>50*1024*1024){
+            message("PDF must be smaller than 50 MB.","error");
+            return;
+        }
 
-  const {error:uploadError}=await db.storage
-   .from("study-materials")
-   .upload(path,file,{contentType:"application/pdf"});
+        const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+        const path=chapterId+"/"+Date.now()+"-"+safeName;
 
-  if(uploadError){message(uploadError.message,"error");return;}
+        const {error:uploadError}=await db.storage
+            .from("study-materials")
+            .upload(path,file,{contentType:"application/pdf"});
 
-  const {data:urlData}=db.storage
-   .from("study-materials").getPublicUrl(path);
+        if(uploadError){
+            message(uploadError.message,"error");
+            return;
+        }
 
-  pdfUrl=urlData.publicUrl;
- }
+        const {data:urlData}=db.storage
+            .from("study-materials").getPublicUrl(path);
 
- const record={
-  chapter_id:Number(chapterId),
-  title_en:document.getElementById("noteTitleEn").value.trim(),
-  title_hi:document.getElementById("noteTitleHi").value.trim(),
-  content_en:document.getElementById("noteContentEn").value,
-  content_hi:document.getElementById("noteContentHi").value,
-  pdf_url:pdfUrl||null,
-  is_published:document.getElementById("notePublished").checked
- };
+        pdfUrl=urlData.publicUrl;
+    }
 
- const result=id
- ?await db.from("notes").update(record).eq("id",id)
- :await db.from("notes").insert(record);
+    const record={
+        chapter_id:Number(chapterId),
+        title_en:document.getElementById("noteTitleEn").value.trim(),
+        title_hi:document.getElementById("noteTitleHi").value.trim(),
+        content_en:document.getElementById("noteContentEn").value,
+        content_hi:document.getElementById("noteContentHi").value,
+        pdf_url:pdfUrl||null,
+        is_published:document.getElementById("notePublished").checked
+    };
 
- if(result.error){message(result.error.message,"error");return;}
+    const result=id
+        ?await db.from("notes").update(record).eq("id",id)
+        :await db.from("notes").insert(record);
 
- message("Study notes saved successfully.");
- resetNote();
- await loadNotes();
+    if(result.error){
+        message(result.error.message,"error");
+        return;
+    }
+
+    message("Study notes saved successfully.");
+    resetNote();
+    await loadNotes();
 }
 
 async function loadNotes(){
- const {data,error}=await db.from("notes")
- .select("*").order("id",{ascending:false});
+    const {data,error}=await db
+        .from("notes")
+        .select("*")
+        .order("id",{ascending:false});
 
- if(error){message(error.message,"error");return;}
+    if(error){
+        message(error.message,"error");
+        return;
+    }
 
- const list=document.getElementById("notesList");
- list.replaceChildren();
+    notes=data||[];
 
- (data||[]).forEach(n=>{
-  const chapter=chapters.find(c=>c.id===n.chapter_id);
-  addItem(
-   list,
-   n.title_en,
-   (chapter?chapter.title_en:"Chapter")+
-   " | "+(n.is_published?"Published":"Draft")+
-   (n.pdf_url?" | PDF attached":""),
-   ()=>editNote(n),
-   ()=>deleteNote(n.id)
-  );
- });
+    const chapterIds=chapters.map(c=>String(c.id));
+    const filtered=notes.filter(n=>chapterIds.includes(String(n.chapter_id)));
 
- if(!data?.length)list.textContent="No notes added yet.";
+    const list=document.getElementById("notesList");
+    list.replaceChildren();
+
+    filtered.forEach(n=>{
+        const chapter=chapters.find(c=>String(c.id)===String(n.chapter_id));
+
+        addItem(
+            list,
+            n.title_en,
+            (chapter?chapter.title_en:"Chapter")+
+            " | "+(n.is_published?"Published":"Draft")+
+            (n.pdf_url?" | PDF attached":""),
+            ()=>editNote(n),
+            ()=>deleteNote(n.id)
+        );
+    });
+
+    if(!filtered.length){
+        list.textContent="No notes added for this subject yet.";
+    }
 }
 
 async function deleteNote(id){
- if(!confirm("Delete these notes?"))return;
- const {error}=await db.from("notes").delete().eq("id",id);
- if(error){message(error.message,"error");return;}
- message("Notes deleted.");
- await loadNotes();
+    if(!confirm("Delete these notes?"))return;
+
+    const {error}=await db.from("notes").delete().eq("id",id);
+
+    if(error){
+        message(error.message,"error");
+        return;
+    }
+
+    message("Notes deleted.");
+    await loadNotes();
 }
 
+// QUESTION MANAGEMENT
 function resetQuestion(){
- ["questionId","questionEn","questionHi","optionA","optionB","optionC","optionD","explanationEn","explanationHi"].forEach(id=>{
-  document.getElementById(id).value="";
- });
- document.getElementById("questionChapter").value="";
- document.getElementById("correctOption").value="";
- document.getElementById("questionPublished").checked=false;
+    ["questionId","questionEn","questionHi","optionA","optionB",
+     "optionC","optionD","explanationEn","explanationHi"].forEach(id=>{
+        document.getElementById(id).value="";
+    });
+
+    document.getElementById("questionChapter").value="";
+    document.getElementById("correctOption").value="";
+    document.getElementById("questionPublished").checked=false;
 }
 
 function editQuestion(q){
- document.getElementById("questionId").value=q.id;
- document.getElementById("questionChapter").value=q.chapter_id;
- document.getElementById("questionEn").value=q.question_en;
- document.getElementById("questionHi").value=q.question_hi||"";
- document.getElementById("optionA").value=q.option_a_en;
- document.getElementById("optionB").value=q.option_b_en;
- document.getElementById("optionC").value=q.option_c_en;
- document.getElementById("optionD").value=q.option_d_en;
- document.getElementById("correctOption").value=q.correct_option;
- document.getElementById("explanationEn").value=q.explanation_en||"";
- document.getElementById("explanationHi").value=q.explanation_hi||"";
- document.getElementById("questionPublished").checked=q.is_published;
- showPanel("questions");
- window.scrollTo(0,0);
+    document.getElementById("questionId").value=q.id;
+    document.getElementById("questionChapter").value=q.chapter_id;
+    document.getElementById("questionEn").value=q.question_en;
+    document.getElementById("questionHi").value=q.question_hi||"";
+    document.getElementById("optionA").value=q.option_a_en;
+    document.getElementById("optionB").value=q.option_b_en;
+    document.getElementById("optionC").value=q.option_c_en;
+    document.getElementById("optionD").value=q.option_d_en;
+    document.getElementById("correctOption").value=q.correct_option;
+    document.getElementById("explanationEn").value=q.explanation_en||"";
+    document.getElementById("explanationHi").value=q.explanation_hi||"";
+    document.getElementById("questionPublished").checked=q.is_published;
+
+    showPanel("questions");
+    window.scrollTo(0,0);
 }
 
 async function saveQuestion(){
- const id=document.getElementById("questionId").value;
- const chapterId=document.getElementById("questionChapter").value;
+    const id=document.getElementById("questionId").value;
+    const chapterId=document.getElementById("questionChapter").value;
 
- const record={
-  chapter_id:Number(chapterId),
-  question_en:document.getElementById("questionEn").value.trim(),
-  question_hi:document.getElementById("questionHi").value.trim(),
-  option_a_en:document.getElementById("optionA").value.trim(),
-  option_b_en:document.getElementById("optionB").value.trim(),
-  option_c_en:document.getElementById("optionC").value.trim(),
-  option_d_en:document.getElementById("optionD").value.trim(),
-  correct_option:document.getElementById("correctOption").value,
-  explanation_en:document.getElementById("explanationEn").value,
-  explanation_hi:document.getElementById("explanationHi").value,
-  is_published:document.getElementById("questionPublished").checked
- };
+    const record={
+        chapter_id:Number(chapterId),
+        question_en:document.getElementById("questionEn").value.trim(),
+        question_hi:document.getElementById("questionHi").value.trim(),
+        option_a_en:document.getElementById("optionA").value.trim(),
+        option_b_en:document.getElementById("optionB").value.trim(),
+        option_c_en:document.getElementById("optionC").value.trim(),
+        option_d_en:document.getElementById("optionD").value.trim(),
+        correct_option:document.getElementById("correctOption").value,
+        explanation_en:document.getElementById("explanationEn").value,
+        explanation_hi:document.getElementById("explanationHi").value,
+        is_published:document.getElementById("questionPublished").checked
+    };
 
- if(!chapterId||!record.question_en||
- !record.option_a_en||!record.option_b_en||
- !record.option_c_en||!record.option_d_en||
- !record.correct_option){
-  message("Complete the chapter, question and all four options.","error");
-  return;
- }
+    if(!chapterId || !record.question_en ||
+       !record.option_a_en || !record.option_b_en ||
+       !record.option_c_en || !record.option_d_en ||
+       !record.correct_option){
+        message("Complete the chapter, question and all four options.","error");
+        return;
+    }
 
- const result=id
- ?await db.from("questions").update(record).eq("id",id)
- :await db.from("questions").insert(record);
+    if(!chapters.some(c=>String(c.id)===String(chapterId))){
+        message("Please select a chapter from the current subject.","error");
+        return;
+    }
 
- if(result.error){message(result.error.message,"error");return;}
+    const result=id
+        ?await db.from("questions").update(record).eq("id",id)
+        :await db.from("questions").insert(record);
 
- message("Question saved successfully.");
- resetQuestion();
- await loadQuestions();
+    if(result.error){
+        message(result.error.message,"error");
+        return;
+    }
+
+    message("Question saved successfully.");
+    resetQuestion();
+    await loadQuestions();
 }
 
 async function loadQuestions(){
- const {data,error}=await db.from("questions")
- .select("*").order("id",{ascending:false});
+    const {data,error}=await db
+        .from("questions")
+        .select("*")
+        .order("id",{ascending:false});
 
- if(error){message(error.message,"error");return;}
+    if(error){
+        message(error.message,"error");
+        return;
+    }
 
- const list=document.getElementById("questionsList");
- list.replaceChildren();
+    questions=data||[];
 
- (data||[]).forEach(q=>{
-  const chapter=chapters.find(c=>c.id===q.chapter_id);
-  addItem(
-   list,
-   q.question_en,
-   (chapter?chapter.title_en:"Chapter")+
-   " | Answer: "+q.correct_option+
-   " | "+(q.is_published?"Published":"Draft"),
-   ()=>editQuestion(q),
-   ()=>deleteQuestion(q.id)
-  );
- });
+    const chapterIds=chapters.map(c=>String(c.id));
+    const filtered=questions.filter(q=>chapterIds.includes(String(q.chapter_id)));
 
- if(!data?.length)list.textContent="No questions added yet.";
+    const list=document.getElementById("questionsList");
+    list.replaceChildren();
+
+    filtered.forEach(q=>{
+        const chapter=chapters.find(c=>String(c.id)===String(q.chapter_id));
+
+        addItem(
+            list,
+            q.question_en,
+            (chapter?chapter.title_en:"Chapter")+
+            " | Answer: "+q.correct_option+
+            " | "+(q.is_published?"Published":"Draft"),
+            ()=>editQuestion(q),
+            ()=>deleteQuestion(q.id)
+        );
+    });
+
+    if(!filtered.length){
+        list.textContent="No questions added for this subject yet.";
+    }
 }
 
 async function deleteQuestion(id){
- if(!confirm("Delete this question?"))return;
- const {error}=await db.from("questions").delete().eq("id",id);
- if(error){message(error.message,"error");return;}
- message("Question deleted.");
- await loadQuestions();
+    if(!confirm("Delete this question?"))return;
+
+    const {error}=await db.from("questions").delete().eq("id",id);
+
+    if(error){
+        message(error.message,"error");
+        return;
+    }
+
+    message("Question deleted.");
+    await loadQuestions();
 }
 
-// Restore and verify existing login session
+// RESTORE LOGIN SESSION
 async function checkSession(){
- const {data}=await db.auth.getSession();
- if(data.session)await verifyAdmin(data.session.user);
+    const {data,error}=await db.auth.getSession();
+
+    if(error){
+        loginMessage(error.message);
+        return;
+    }
+
+    if(data.session){
+        await verifyAdmin(data.session.user);
+    }
 }
 
 checkSession();
+
 </script>
 </body>
-  </html>
-  
+</html>
