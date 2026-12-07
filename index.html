@@ -429,18 +429,25 @@ function changeLanguage() {
     searchSubjects();
 }
 
+ 
+function applyTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+
+    const button = document.getElementById("darkBtn");
+    button.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+}
+
 function toggleDark() {
-    document.body.classList.toggle("dark");
-    const dark = document.body.classList.contains("dark");
-    document.getElementById("darkBtn").textContent = dark ? "☀️ Light" : "🌙 Dark";
-    localStorage.setItem("padhvantaDark", dark);
+    const isDark = !document.body.classList.contains("dark");
+
+    applyTheme(isDark);
+    localStorage.setItem("padhvantaDark", isDark ? "true" : "false");
 }
 
-if (localStorage.getItem("padhvantaDark") === "true") {
-    document.body.classList.add("dark");
-    document.getElementById("darkBtn").textContent = "☀️ Light";
-}
-
+// Load the saved theme. Default is light mode.
+const savedTheme = localStorage.getItem("padhvantaDark");
+applyTheme(savedTheme === "true");
+    
 function searchSubjects() {
     const query = document.getElementById("searchInput").value.toLowerCase().trim();
     const cards = document.querySelectorAll(".card");
