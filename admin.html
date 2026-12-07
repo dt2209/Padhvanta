@@ -113,7 +113,12 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:18px 0}
 <input id="chapterEn" placeholder="Enter chapter title">
 
 <label>Chapter Title (Hindi)</label>
-<input id="chapterHi" placeholder="अध्याय का नाम लिखें">
+<input id="chapterHi" placeholder="हिंदी में अध्याय का नाम">
+<button type="button" class="secondary"
+ onclick="translateToHindi('chapterEn','chapterHi','chapterTranslateStatus')">
+ 🌐 Translate to Hindi
+</button>
+<div id="chapterTranslateStatus" class="small"></div>
 
 <label class="check">
 <input type="checkbox" id="chapterPublished">
@@ -147,8 +152,13 @@ Publish this chapter
 <label>Notes Title (English)</label>
 <input id="noteTitleEn" placeholder="Notes title">
 
-<label>Notes Title (Hindi)</label>
-<input id="noteTitleHi" placeholder="नोट्स का शीर्षक">
+ <label>Notes Title (Hindi)</label>
+<input id="noteTitleHi" placeholder="हिंदी में नोट्स का शीर्षक">
+<button type="button" class="secondary"
+ onclick="translateToHindi('noteTitleEn','noteTitleHi','noteTranslateStatus')">
+ 🌐 Translate to Hindi
+</button>
+<div id="noteTranslateStatus" class="small"></div>
 
 <label>Notes Content (English)</label>
 <textarea id="noteContentEn" placeholder="Write English notes here..."></textarea>
@@ -249,6 +259,52 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let chapters = [];
 let notes = [];
 let questions = [];
+ // ENGLISH TO HINDI TRANSLATION
+async function translateToHindi(sourceId, targetId, statusId) {
+    const source = document.getElementById(sourceId).value.trim();
+    const target = document.getElementById(targetId);
+    const status = document.getElementById(statusId);
+
+    if (!source) {
+        status.textContent = "First enter the English title.";
+        status.className = "small error";
+        return;
+    }
+
+    status.textContent = "Translating... Please wait.";
+    status.className = "small";
+
+    try {
+        const url =
+            "https://api.mymemory.translated.net/get?q=" +
+            encodeURIComponent(source) +
+            "&langpair=en%7Chi";
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Translation service unavailable.");
+
+        const data = await response.json();
+
+        if (
+            data.responseStatus !== 200 ||
+            !data.responseData ||
+            !data.responseData.translatedText
+        ) {
+            throw new Error("No translation received. Try again.");
+        }
+
+        target.value = data.responseData.translatedText;
+
+        status.textContent =
+            "Hindi suggestion ready. You can edit it before saving.";
+        status.className = "small success";
+
+    } catch (error) {
+        status.textContent =
+            "Translation failed. Check your internet or enter Hindi manually.";
+        status.className = "small error";
+    }
+}
 
 const subjectSelect = document.getElementById("subjectSelect");
 
