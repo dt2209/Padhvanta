@@ -202,37 +202,87 @@ Publish these notes
 
 <label>Question (Hindi)</label>
 <textarea id="questionHi" placeholder="प्रश्न हिंदी में लिखें"></textarea>
+<button type="button" class="secondary"
+ onclick="translateToHindi('questionEn','questionHi','questionHiStatus')">
+ 🌐 Translate Question to Hindi
+</button>
+<div id="questionHiStatus" class="small"></div>
 
-<label>Option A</label>
+<hr>
+
+<label>Option A (English)</label>
 <input id="optionA" placeholder="Option A">
 
-<label>Option B</label>
+<label>Option A (Hindi)</label>
+<input id="optionAHi" placeholder="विकल्प A">
+<button type="button" class="secondary"
+ onclick="translateToHindi('optionA','optionAHi','optionAHiStatus')">
+ 🌐 Translate A
+</button>
+<div id="optionAHiStatus" class="small"></div>
+
+<label>Option B (English)</label>
 <input id="optionB" placeholder="Option B">
 
-<label>Option C</label>
+<label>Option B (Hindi)</label>
+<input id="optionBHi" placeholder="विकल्प B">
+<button type="button" class="secondary"
+ onclick="translateToHindi('optionB','optionBHi','optionBHiStatus')">
+ 🌐 Translate B
+</button>
+<div id="optionBHiStatus" class="small"></div>
+
+<label>Option C (English)</label>
 <input id="optionC" placeholder="Option C">
 
-<label>Option D</label>
+<label>Option C (Hindi)</label>
+<input id="optionCHi" placeholder="विकल्प C">
+<button type="button" class="secondary"
+ onclick="translateToHindi('optionC','optionCHi','optionCHiStatus')">
+ 🌐 Translate C
+</button>
+<div id="optionCHiStatus" class="small"></div>
+
+<label>Option D (English)</label>
 <input id="optionD" placeholder="Option D">
+
+<label>Option D (Hindi)</label>
+<input id="optionDHi" placeholder="विकल्प D">
+<button type="button" class="secondary"
+ onclick="translateToHindi('optionD','optionDHi','optionDHiStatus')">
+ 🌐 Translate D
+</button>
+<div id="optionDHiStatus" class="small"></div>
+
+<hr>
 
 <label>Correct Answer</label>
 <select id="correctOption">
-<option value="">Choose correct answer</option>
-<option value="A">Option A</option>
-<option value="B">Option B</option>
-<option value="C">Option C</option>
-<option value="D">Option D</option>
+    <option value="">Choose correct answer</option>
+    <option value="A">Option A</option>
+    <option value="B">Option B</option>
+    <option value="C">Option C</option>
+    <option value="D">Option D</option>
 </select>
 
+<hr>
+
 <label>Explanation (English)</label>
-<textarea id="explanationEn"></textarea>
+<textarea id="explanationEn"
+ placeholder="Enter explanation in English"></textarea>
 
 <label>Explanation (Hindi)</label>
-<textarea id="explanationHi"></textarea>
+<textarea id="explanationHi"
+ placeholder="व्याख्या हिंदी में लिखें"></textarea>
+<button type="button" class="secondary"
+ onclick="translateToHindi('explanationEn','explanationHi','explanationHiStatus')">
+ 🌐 Translate Explanation
+</button>
+<div id="explanationHiStatus" class="small"></div>
 
 <label class="check">
-<input type="checkbox" id="questionPublished">
-Publish this question
+    <input type="checkbox" id="questionPublished">
+    Publish this question
 </label>
 
 <button onclick="saveQuestion()">Save Question</button>
@@ -240,11 +290,13 @@ Publish this question
 </div>
 
 <div class="card">
-<h3>Questions in Selected Subject</h3>
-<div id="questionsList">Loading...</div>
+    <h3>Questions in Selected Subject</h3>
+    <div id="questionsList">Loading...</div>
 </div>
-
 </section>
+
+
+
 </div>
 </main>
 
@@ -705,69 +757,108 @@ async function deleteNote(id){
 }
 
 // QUESTION MANAGEMENT
+ 
+   
 function resetQuestion(){
-    ["questionId","questionEn","questionHi","optionA","optionB",
-     "optionC","optionD","explanationEn","explanationHi"].forEach(id=>{
-        document.getElementById(id).value="";
+    [
+        "questionId",
+        "questionEn", "questionHi",
+        "optionA", "optionAHi",
+        "optionB", "optionBHi",
+        "optionC", "optionCHi",
+        "optionD", "optionDHi",
+        "explanationEn", "explanationHi"
+    ].forEach(id=>{
+        const element = document.getElementById(id);
+        if(element) element.value = "";
     });
 
-    document.getElementById("questionChapter").value="";
-    document.getElementById("correctOption").value="";
-    document.getElementById("questionPublished").checked=false;
+    document.getElementById("questionChapter").value = "";
+    document.getElementById("correctOption").value = "";
+    document.getElementById("questionPublished").checked = false;
 }
 
 function editQuestion(q){
-    document.getElementById("questionId").value=q.id;
-    document.getElementById("questionChapter").value=q.chapter_id;
-    document.getElementById("questionEn").value=q.question_en;
-    document.getElementById("questionHi").value=q.question_hi||"";
-    document.getElementById("optionA").value=q.option_a_en;
-    document.getElementById("optionB").value=q.option_b_en;
-    document.getElementById("optionC").value=q.option_c_en;
-    document.getElementById("optionD").value=q.option_d_en;
-    document.getElementById("correctOption").value=q.correct_option;
-    document.getElementById("explanationEn").value=q.explanation_en||"";
-    document.getElementById("explanationHi").value=q.explanation_hi||"";
-    document.getElementById("questionPublished").checked=q.is_published;
+    document.getElementById("questionId").value = q.id;
+    document.getElementById("questionChapter").value = q.chapter_id;
+
+    document.getElementById("questionEn").value = q.question_en || "";
+    document.getElementById("questionHi").value = q.question_hi || "";
+
+    document.getElementById("optionA").value = q.option_a_en || "";
+    document.getElementById("optionAHi").value = q.option_a_hi || "";
+
+    document.getElementById("optionB").value = q.option_b_en || "";
+    document.getElementById("optionBHi").value = q.option_b_hi || "";
+
+    document.getElementById("optionC").value = q.option_c_en || "";
+    document.getElementById("optionCHi").value = q.option_c_hi || "";
+
+    document.getElementById("optionD").value = q.option_d_en || "";
+    document.getElementById("optionDHi").value = q.option_d_hi || "";
+
+    document.getElementById("correctOption").value = q.correct_option || "";
+
+    document.getElementById("explanationEn").value = q.explanation_en || "";
+    document.getElementById("explanationHi").value = q.explanation_hi || "";
+
+    document.getElementById("questionPublished").checked = q.is_published;
 
     showPanel("questions");
     window.scrollTo(0,0);
 }
 
 async function saveQuestion(){
-    const id=document.getElementById("questionId").value;
-    const chapterId=document.getElementById("questionChapter").value;
+    const id = document.getElementById("questionId").value;
+    const chapterId = document.getElementById("questionChapter").value;
 
-    const record={
-        chapter_id:Number(chapterId),
-        question_en:document.getElementById("questionEn").value.trim(),
-        question_hi:document.getElementById("questionHi").value.trim(),
-        option_a_en:document.getElementById("optionA").value.trim(),
-        option_b_en:document.getElementById("optionB").value.trim(),
-        option_c_en:document.getElementById("optionC").value.trim(),
-        option_d_en:document.getElementById("optionD").value.trim(),
-        correct_option:document.getElementById("correctOption").value,
-        explanation_en:document.getElementById("explanationEn").value,
-        explanation_hi:document.getElementById("explanationHi").value,
-        is_published:document.getElementById("questionPublished").checked
+    const record = {
+        chapter_id: Number(chapterId),
+
+        question_en: document.getElementById("questionEn").value.trim(),
+        question_hi: document.getElementById("questionHi").value.trim(),
+
+        option_a_en: document.getElementById("optionA").value.trim(),
+        option_a_hi: document.getElementById("optionAHi").value.trim(),
+
+        option_b_en: document.getElementById("optionB").value.trim(),
+        option_b_hi: document.getElementById("optionBHi").value.trim(),
+
+        option_c_en: document.getElementById("optionC").value.trim(),
+        option_c_hi: document.getElementById("optionCHi").value.trim(),
+
+        option_d_en: document.getElementById("optionD").value.trim(),
+        option_d_hi: document.getElementById("optionDHi").value.trim(),
+
+        correct_option: document.getElementById("correctOption").value,
+
+        explanation_en: document.getElementById("explanationEn").value.trim(),
+        explanation_hi: document.getElementById("explanationHi").value.trim(),
+
+        is_published: document.getElementById("questionPublished").checked
     };
 
-    if(!chapterId || !record.question_en ||
-       !record.option_a_en || !record.option_b_en ||
-       !record.option_c_en || !record.option_d_en ||
-       !record.correct_option){
-        message("Complete the chapter, question and all four options.","error");
+    if(
+        !chapterId ||
+        !record.question_en ||
+        !record.option_a_en ||
+        !record.option_b_en ||
+        !record.option_c_en ||
+        !record.option_d_en ||
+        !record.correct_option
+    ){
+        message("Complete the chapter, question and all four English options.","error");
         return;
     }
 
-    if(!chapters.some(c=>String(c.id)===String(chapterId))){
+    if(!chapters.some(c => String(c.id) === String(chapterId))){
         message("Please select a chapter from the current subject.","error");
         return;
     }
 
-    const result=id
-        ?await db.from("questions").update(record).eq("id",id)
-        :await db.from("questions").insert(record);
+    const result = id
+        ? await db.from("questions").update(record).eq("id",id)
+        : await db.from("questions").insert(record);
 
     if(result.error){
         message(result.error.message,"error");
@@ -780,7 +871,7 @@ async function saveQuestion(){
 }
 
 async function loadQuestions(){
-    const {data,error}=await db
+    const {data,error} = await db
         .from("questions")
         .select("*")
         .order("id",{ascending:false});
@@ -790,32 +881,37 @@ async function loadQuestions(){
         return;
     }
 
-    questions=data||[];
+    questions = data || [];
 
-    const chapterIds=chapters.map(c=>String(c.id));
-    const filtered=questions.filter(q=>chapterIds.includes(String(q.chapter_id)));
+    const chapterIds = chapters.map(c => String(c.id));
+    const filtered = questions.filter(q =>
+        chapterIds.includes(String(q.chapter_id))
+    );
 
-    const list=document.getElementById("questionsList");
+    const list = document.getElementById("questionsList");
     list.replaceChildren();
 
     filtered.forEach(q=>{
-        const chapter=chapters.find(c=>String(c.id)===String(q.chapter_id));
+        const chapter = chapters.find(c =>
+            String(c.id) === String(q.chapter_id)
+        );
 
         addItem(
             list,
             q.question_en,
-            (chapter?chapter.title_en:"Chapter")+
-            " | Answer: "+q.correct_option+
-            " | "+(q.is_published?"Published":"Draft"),
+            (chapter ? chapter.title_en : "Chapter") +
+            " | Answer: " + q.correct_option +
+            " | " + (q.is_published ? "Published" : "Draft"),
             ()=>editQuestion(q),
             ()=>deleteQuestion(q.id)
         );
     });
 
     if(!filtered.length){
-        list.textContent="No questions added for this subject yet.";
+        list.textContent = "No questions added for this subject yet.";
     }
 }
+ 
 
 async function deleteQuestion(id){
     if(!confirm("Delete this question?"))return;
