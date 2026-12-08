@@ -234,7 +234,11 @@ function changeLanguage() {
 }
 
 function openChapters(type) {
-    window.location.href = "chapters.html?type=" + type;
+    window.location.href =
+        "chapters.html?subject=" +
+        encodeURIComponent(subject) +
+        "&type=" +
+        encodeURIComponent(type);
 }
 
 function changeLanguage() {
