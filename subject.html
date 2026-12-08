@@ -261,8 +261,9 @@ function toggleDark() {
 if (localStorage.getItem("padhvantaDark") === "true") {
     document.body.classList.add("dark");
     document.getElementById("darkBtn").textContent = "☀️";
+updateSubjectTitle();
 }
- updateSubjectTitle();
+ 
 </script>
 
 </body>
