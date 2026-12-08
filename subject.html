@@ -208,8 +208,20 @@ const subjectNames = {
         hi: "HSSC परीक्षा की तैयारी"
     }
 };
+function changeLanguage() {
+    hindi = !hindi;
 
-function updateSubjectTitle() {
+    document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = hindi ? el.dataset.hi : el.dataset.en;
+    });
+
+    document.getElementById("langBtn").textContent =
+        hindi ? "English" : "हिन्दी";
+
+    document.documentElement.lang = hindi ? "hi" : "en";
+
+    updateSubjectTitle();
+} {
     const title = subjectNames[subject] || {
         en: subject,
         hi: subject
@@ -250,6 +262,7 @@ if (localStorage.getItem("padhvantaDark") === "true") {
     document.body.classList.add("dark");
     document.getElementById("darkBtn").textContent = "☀️";
 }
+ updateSubjectTitle();
 </script>
 
 </body>
