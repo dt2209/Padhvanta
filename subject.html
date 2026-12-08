@@ -115,9 +115,8 @@ footer {
        data-hi="← होम पर वापस जाएँ">← Back to Home</a>
 
     <div class="heading">
-        <h2 data-en="Haryana General Knowledge"
-            data-hi="हरियाणा सामान्य ज्ञान">
-            Haryana General Knowledge
+        <h2 id="subjectTitle">
+    Haryana General Knowledge
         </h2>
 
         <p data-en="What would you like to study today?"
@@ -169,6 +168,58 @@ footer {
 
 <script>
 let hindi = false;
+
+// Get selected subject from URL
+const params = new URLSearchParams(window.location.search);
+const subject = params.get("subject") || "Haryana GK";
+
+// Subject names in English and Hindi
+const subjectNames = {
+    "Haryana GK": {
+        en: "Haryana General Knowledge",
+        hi: "हरियाणा सामान्य ज्ञान"
+    },
+    "History": {
+        en: "History",
+        hi: "इतिहास"
+    },
+    "Geography": {
+        en: "Geography",
+        hi: "भूगोल"
+    },
+    "Indian Polity": {
+        en: "Indian Polity",
+        hi: "भारतीय राजव्यवस्था"
+    },
+    "Reasoning": {
+        en: "Reasoning",
+        hi: "तर्कशक्ति"
+    },
+    "Current Affairs": {
+        en: "Current Affairs",
+        hi: "समसामयिक घटनाएँ"
+    },
+    "Mock Tests": {
+        en: "Mock Tests",
+        hi: "मॉक टेस्ट"
+    },
+    "HSSC Preparation": {
+        en: "HSSC Preparation",
+        hi: "HSSC परीक्षा की तैयारी"
+    }
+};
+
+function updateSubjectTitle() {
+    const title = subjectNames[subject] || {
+        en: subject,
+        hi: subject
+    };
+
+    document.getElementById("subjectTitle").textContent =
+        hindi ? title.hi : title.en;
+
+    document.title = "Padhvanta | " + title.en;
+}
 
 function openChapters(type) {
     window.location.href = "chapters.html?type=" + type;
